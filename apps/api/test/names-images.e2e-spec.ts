@@ -83,6 +83,7 @@ describe('Polish names and own product photos (e2e)', () => {
     const imported = await http().get(`/v1/products/${product.id}`).expect(200);
     expect(imported.body.imageUrl).toBe('https://images.openbeautyfacts.org/x.jpg');
     expect(imported.body.imageCredit).toBe('Open Beauty Facts'); // CC BY-SA
+    expect(imported.body.shopUrl).toBeNull();
   });
 
   it('ingredient rows and the ingredient card carry the Polish name', async () => {

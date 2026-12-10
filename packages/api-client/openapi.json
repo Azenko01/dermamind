@@ -2508,6 +2508,11 @@
             "nullable": true,
             "description": "Who took the photo, shown under it as \"Zdjęcie: …\" (Open Beauty Facts, CC BY-SA)"
           },
+          "shopUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Curated products: shop page for the \"Kup w Hebe\" button (price and stock live there)"
+          },
           "barcode": {
             "type": "string",
             "nullable": true,
@@ -2571,6 +2576,7 @@
           "sourceUrl",
           "source",
           "imageCredit",
+          "shopUrl",
           "barcode",
           "isPolishMarket",
           "hasIngredientList",

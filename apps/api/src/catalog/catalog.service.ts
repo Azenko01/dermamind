@@ -401,6 +401,8 @@ function toDetail(
     sourceUrl: product.sourceUrl,
     source: product.source,
     imageCredit: productImageCredit(product),
+    // only our catalogue links to a shop; OBF/user rows never carry one
+    shopUrl: product.source === 'curated' ? product.shopUrl : null,
     barcode: product.barcode ?? product.userBarcode,
     isPolishMarket: product.isPolishMarket,
     hasIngredientList: product.ingredients.length + product.inciUnknown.length > 0,

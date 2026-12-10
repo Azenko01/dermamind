@@ -245,6 +245,16 @@ describe('catalog (e2e)', () => {
         .set(auth(user.accessToken))
         .expect(200);
       expect(res.body).toMatchObject({ name: 'Calm Serum', brand: 'Alpha', inciComplete: true });
+      expect(res.body.shopUrl).toBeNull();
+      await prisma.product.update({
+        where: { id: seed.serum.id },
+        data: { shopUrl: 'https://www.hebe.pl/calm-serum-30-ml-000000000000000001.html' },
+      });
+      const withShop = await http().get(`/v1/products/${seed.serum.id}`).expect(200);
+      expect(withShop.body.shopUrl).toBe(
+        'https://www.hebe.pl/calm-serum-30-ml-000000000000000001.html',
+      ); // "Kup w Hebe"
+      await prisma.product.update({ where: { id: seed.serum.id }, data: { shopUrl: null } });
       expect(
         res.body.ingredients.map((i: { inciName: string; position: number; rating: string }) => [
           i.inciName,

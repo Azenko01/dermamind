@@ -18,6 +18,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as WebBrowser from 'expo-web-browser';
 import { FlagGrid } from '@/components/features/FlagGrid';
 import { IngredientList } from '@/components/features/IngredientList';
 import { MatchCard } from '@/components/features/MatchCard';
@@ -224,15 +225,18 @@ export function ProductScreen() {
             </Pressable>
           ) : null}
 
-          {p.source === 'curated' && p.sourceUrl ? (
-            <Pressable
-              accessibilityRole="link"
-              onPress={() => void Linking.openURL(p.sourceUrl!)}
-              style={[styles.row, { justifyContent: 'flex-start', gap: spacing.sm }]}
-            >
-              <ArrowSquareOutIcon size={20} color={colors.accent} />
-              <Text color="accent">Zobacz w sklepie Hebe</Text>
-            </Pressable>
+          {p.shopUrl ? (
+            <View style={{ gap: spacing.sm }}>
+              <SecondaryButton
+                title="Kup w Hebe"
+                icon={<ArrowSquareOutIcon size={20} color={colors.textPrimary} />}
+                accessibilityHint="Otwiera stronę produktu w sklepie Hebe w przeglądarce"
+                onPress={() => void openShop(p.shopUrl!)}
+              />
+              <Text variant="caption" color="textSecondary" style={{ textAlign: 'center' }}>
+                Cena i dostępność w sklepie
+              </Text>
+            </View>
           ) : null}
         </View>
       </ScrollView>
@@ -375,6 +379,18 @@ function WhySection({ productId }: { productId: number }) {
       <AiParagraph query={summary} />
     </View>
   );
+}
+
+/**
+ * "Kup w Hebe": the shop page in the system browser (Safari View Controller / Chrome Custom Tabs).
+ * We only pass the link — price, stock and photos stay in the shop.
+ */
+async function openShop(url: string): Promise<void> {
+  try {
+    await WebBrowser.openBrowserAsync(url);
+  } catch {
+    await Linking.openURL(url); // no browser component (rare) — hand it to the OS
+  }
 }
 
 function ingredientsLabel(n: number, complete: boolean): string {

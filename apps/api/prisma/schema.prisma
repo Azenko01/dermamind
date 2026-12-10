@@ -182,6 +182,8 @@ model Product {
   ownImage     String?                  @map("own_image")
   /// product page the data came from (unique key for the idempotent import)
   sourceUrl    String?                  @unique @map("source_url")
+  /// curated: "Kup w Hebe" link from data/hebe_urls.txt — only the address, nothing is fetched
+  shopUrl      String?                  @map("shop_url")
   /// false = only key ingredients are known (their positions are real, the rest is missing)
   inciComplete Boolean                  @default(false) @map("inci_complete")
   isPublished  Boolean                  @default(true) @map("is_published")
