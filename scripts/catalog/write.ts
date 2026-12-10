@@ -143,6 +143,8 @@ export async function writeCatalog(prisma: PrismaClient, catalog: Catalog): Prom
           inciRaw: p.inciRaw,
           inciComplete: p.inciComplete,
           barcode: p.barcode,
+          // OBF photo from barcodes.json; our own photos live in own_image and win anyway
+          imageUrl: p.imageUrl,
         };
         const row = await tx.product.upsert({
           where: { sourceUrl: p.sourceUrl },

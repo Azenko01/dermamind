@@ -400,6 +400,7 @@ function toDetail(
     ...toListItem(product, match),
     sourceUrl: product.sourceUrl,
     source: product.source,
+    imageCredit: productImageCredit(product),
     barcode: product.barcode ?? product.userBarcode,
     isPolishMarket: product.isPolishMarket,
     hasIngredientList: product.ingredients.length + product.inciUnknown.length > 0,
@@ -425,6 +426,14 @@ export function summary(m: MatchResult): MatchSummaryDto {
 /** Our own photo wins over an imported one; relative URL — the app adds the API address. */
 export function productImageUrl(p: { ownImage: string | null; imageUrl: string | null }) {
   return p.ownImage ? `/v1/product-images/${encodeURIComponent(p.ownImage)}` : p.imageUrl;
+}
+
+/** Imported photos need a credit line (Open Beauty Facts: CC BY-SA); our own photos don't. */
+export function productImageCredit(p: { ownImage: string | null; imageUrl: string | null }) {
+  if (p.ownImage || !p.imageUrl) return null;
+  return /^https:\/\/([a-z0-9-]+\.)*openbeautyfacts\.org\//.test(p.imageUrl)
+    ? 'Open Beauty Facts'
+    : null;
 }
 
 export function toListItem(p: ScorableProduct, match: MatchResult | null): ProductListItemDto {

@@ -1,6 +1,6 @@
 # Raport importu katalogu
 
-Wygenerowano: 2026-11-19 przez `pnpm import:catalog`. Plik jest nadpisywany przy każdym imporcie.
+Wygenerowano: 2026-12-10 przez `pnpm import:catalog`. Plik jest nadpisywany przy każdym imporcie.
 
 ## Liczby
 

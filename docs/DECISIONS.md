@@ -965,3 +965,28 @@ rozpoznanych (krok 5 w `data/obf-import-report.md`).
 - **Nie pobieramy zdjęć ze sklepów** (prawa autorskie i regulaminy — jak w D-57).
 - **Alternatywy:** Supabase Storage / S3 (konto i koszt, a na MVP wystarczy kilkadziesiąt zdjęć
   w repozytorium), zdjęcia w bazie (duże wiersze, brak cache HTTP).
+
+---
+
+## Kody EAN i zdjęcia katalogu z Open Beauty Facts (10.12.2026)
+
+### D-81. Dopasowanie 42 produktów katalogu do rekordów Open Beauty Facts
+
+- **Decyzja:** `pnpm catalog:match-obf` szuka naszych produktów w lokalnym zrzucie OBF (ten sam,
+  z którego robimy import; także rekordy bez składu — kod i zdjęcie są w nich poprawne). Warunek:
+  ta sama marka, nazwa (linia produktu + typ, polskie i angielskie słowa sprowadzone do jednego),
+  pojemność i — gdy OBF ma skład — min. 60% wspólnych składników. Wynik 0–100 i podział
+  „dopasowane / niepewne / nie znaleziono” trafiają do `data/curated-obf-matches.md`. Tylko pewne
+  dopasowania są automatycznie wpisywane do `data/barcodes.json` (EAN + zdjęcie frontu); niepewne
+  trzeba potwierdzić w `data/curated-obf-confirmed.json`. Kodu wpisanego ręcznie skrypt nie rusza.
+- **Zdjęcia:** tylko z `images.openbeautyfacts.org` (CC BY-SA) — import odrzuca inne adresy. API
+  zwraca `imageCredit`, a ekran produktu pokazuje „Zdjęcie: Open Beauty Facts”. Własne zdjęcia
+  (D-80) mają pierwszeństwo i nie wymagają podpisu. Nic nie pobieramy ze sklepów.
+- **Wynik (10.12.2026):** 0 pewnych, 4 niepewne, 38 bez kandydata. OBF ma tylko 19 rekordów
+  naszych marek (Pharmaceris — żadnego, Bielenda — głównie bez nazwy), a znalezieni kandydaci mają
+  inną pojemność, czyli prawdopodobnie inny EAN.
+- **Dlaczego tak ostrożnie:** zły EAN pokaże po zeskanowaniu wynik dopasowania innego produktu —
+  to gorsze niż „nie znaleziono”. Inna pojemność tego samego kosmetyku ma zwykle inny kod.
+- **Alternatywy:** dopasowanie po samej nazwie (zbyt wiele fałszywych trafień — „Centella” jest w
+  nazwie prawie każdego produktu SKIN1004), zdjęcia i kody ze sklepów (prawa autorskie, regulaminy —
+  D-57, D-80), ręczne przepisanie kodów z opakowań (najpewniejsze, zostaje dla pozostałych 38).

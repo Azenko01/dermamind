@@ -68,6 +68,7 @@ describe('Polish names and own product photos (e2e)', () => {
     });
     const detail = await http().get(`/v1/products/${product.id}`).expect(200);
     expect(detail.body.imageUrl).toBe('/v1/product-images/5901234123457.jpg');
+    expect(detail.body.imageCredit).toBeNull(); // our own photo needs no credit
 
     const img = await http().get('/v1/product-images/5901234123457.jpg').expect(200);
     expect(img.headers['content-type']).toBe('image/jpeg');
@@ -81,6 +82,7 @@ describe('Polish names and own product photos (e2e)', () => {
     await prisma.product.update({ where: { id: product.id }, data: { ownImage: null } });
     const imported = await http().get(`/v1/products/${product.id}`).expect(200);
     expect(imported.body.imageUrl).toBe('https://images.openbeautyfacts.org/x.jpg');
+    expect(imported.body.imageCredit).toBe('Open Beauty Facts'); // CC BY-SA
   });
 
   it('ingredient rows and the ingredient card carry the Polish name', async () => {

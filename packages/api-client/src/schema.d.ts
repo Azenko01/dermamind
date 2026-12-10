@@ -817,6 +817,8 @@ export interface components {
              * @enum {string}
              */
             source: "curated" | "obf" | "user";
+            /** @description Who took the photo, shown under it as "Zdjęcie: …" (Open Beauty Facts, CC BY-SA) */
+            imageCredit: string | null;
             /** @description EAN-13 / EAN-8 */
             barcode: string | null;
             /** @description Sold in Poland according to Open Beauty Facts */

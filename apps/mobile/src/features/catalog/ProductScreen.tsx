@@ -110,6 +110,11 @@ export function ProductScreen() {
           ]}
         >
           <ProductImage item={p} size={120} />
+          {p.imageCredit ? (
+            <Text variant="caption" color="textSecondary" style={styles.imageCredit}>
+              Zdjęcie: {p.imageCredit}
+            </Text>
+          ) : null}
         </View>
 
         <View style={{ padding: spacing.screen, gap: spacing.xxl }}>
@@ -421,6 +426,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   image: { height: 300, alignItems: 'center', justifyContent: 'center' },
+  // CC BY-SA credit, bottom-right over the grey photo area
+  imageCredit: { position: 'absolute', right: 12, bottom: 8 },
   noMatch: { borderRadius: 24, gap: 4 },
   note: { borderRadius: 20 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

@@ -30,6 +30,8 @@ export interface CatalogProduct {
   /** valid EAN from data/barcodes.json, or null */
   barcode: string | null;
   barcodeSource: string | null;
+  /** Open Beauty Facts front photo matched by `pnpm catalog:match-obf` (CC BY-SA), or null */
+  imageUrl: string | null;
   /** canonical INCI names with their position in the full list */
   ingredients: { inci: string; position: number }[];
   /** where the full list came from (data/inci_full.json inciSource) and the filler's note */
@@ -83,9 +85,15 @@ export interface FullInciEntry {
 export interface BarcodeEntry {
   url: string;
   name?: string;
+  brand?: string;
   ean: string;
   source?: string;
+  /** only Open Beauty Facts photos (CC BY-SA) — never shop photos */
+  imageUrl?: string;
 }
+
+/** The one place curated photos may come from (licence allows reuse with attribution). */
+export const OBF_IMAGE_PREFIX = 'https://images.openbeautyfacts.org/';
 
 export function buildCatalog(
   sasha: SashaDb,
@@ -138,7 +146,10 @@ export function buildCatalog(
   const fullByUrl = new Map(fullInci.map((f) => [f.url, f]));
 
   // EANs: only valid check digits, each code on one product
-  const barcodeByUrl = new Map<string, { ean: string; source: string | null }>();
+  const barcodeByUrl = new Map<
+    string,
+    { ean: string; source: string | null; imageUrl: string | null }
+  >();
   const seenEan = new Map<string, string>();
   for (const b of barcodes) {
     if (!b.ean?.trim()) continue;
@@ -155,7 +166,12 @@ export function buildCatalog(
       continue;
     }
     seenEan.set(ean, b.name ?? b.url);
-    barcodeByUrl.set(b.url, { ean, source: b.source?.trim() || null });
+    let imageUrl = b.imageUrl?.trim() || null;
+    if (imageUrl && !imageUrl.startsWith(OBF_IMAGE_PREFIX)) {
+      warnings.push(`Zdjęcie spoza Open Beauty Facts (${b.name ?? b.url}) — pominięte`);
+      imageUrl = null;
+    }
+    barcodeByUrl.set(b.url, { ean, source: b.source?.trim() || null, imageUrl });
   }
   const products: CatalogProduct[] = sasha.products.map((p) => {
     const category = CATEGORY_MAP[p.category];
@@ -217,6 +233,7 @@ export function buildCatalog(
       inciComplete: full.length > 0,
       barcode: barcodeByUrl.get(p.url)?.ean ?? null,
       barcodeSource: barcodeByUrl.get(p.url)?.source ?? null,
+      imageUrl: barcodeByUrl.get(p.url)?.imageUrl ?? null,
       ingredients: list,
     };
   });
