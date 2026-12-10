@@ -197,6 +197,26 @@ describe('barcodes', () => {
   });
 });
 
+describe('shop links', () => {
+  it('maps hebe_urls.txt numbers to products in Sa.Sha order and checks them', () => {
+    const c = buildCatalog(
+      sasha,
+      [],
+      [],
+      new Map([
+        [1, 'https://www.hebe.pl/bielenda-krem-do-twarzy-50-ml-000000000000459600.html'],
+        [2, 'https://shop.example/ziaja.html'],
+        [3, 'https://www.hebe.pl/nic-000000000000000001.html'],
+      ]),
+    );
+    expect(c.products[0]!.shopUrl).toContain('bielenda-krem');
+    expect(c.products[0]!.shopUrlCheck!.ok).toBe(true);
+    expect(c.products[1]!.shopUrl).toBeNull(); // only hebe.pl links
+    expect(c.warnings.join('\n')).toContain('numer 3 bez produktu');
+    expect(c.warnings.join('\n')).toContain('spoza https://www.hebe.pl/');
+  });
+});
+
 describe('conflict rules', () => {
   it('expands groups into unique pairs that all exist in the dictionary', () => {
     const known = new Set(DICTIONARY.map((d) => d.inci));

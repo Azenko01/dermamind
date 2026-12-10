@@ -145,6 +145,7 @@ export async function writeCatalog(prisma: PrismaClient, catalog: Catalog): Prom
           barcode: p.barcode,
           // OBF photo from barcodes.json; our own photos live in own_image and win anyway
           imageUrl: p.imageUrl,
+          shopUrl: p.shopUrl,
         };
         const row = await tx.product.upsert({
           where: { sourceUrl: p.sourceUrl },

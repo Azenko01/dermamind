@@ -990,3 +990,24 @@ rozpoznanych (krok 5 w `data/obf-import-report.md`).
 - **Alternatywy:** dopasowanie po samej nazwie (zbyt wiele fałszywych trafień — „Centella” jest w
   nazwie prawie każdego produktu SKIN1004), zdjęcia i kody ze sklepów (prawa autorskie, regulaminy —
   D-57, D-80), ręczne przepisanie kodów z opakowań (najpewniejsze, zostaje dla pozostałych 38).
+
+### D-82. Przycisk „Kup w Hebe” — tylko link
+
+- **Decyzja:** nowa kolumna `products.shop_url`, wypełniana przy `pnpm import:catalog` z
+  `data/hebe_urls.txt` (numer w pliku = pozycja produktu w bazie Sa.Shy, czyli kolejność importu).
+  Import przyjmuje tylko adresy `https://www.hebe.pl/` i sprawdza każdy: marka na początku adresu,
+  słowo kategorii i przetłumaczalne słowa nazwy (np. „Niacinamide” → „niacynamid”). Wątpliwe trafiają
+  do `data/import-report.md`. API zwraca `shopUrl` tylko dla naszego katalogu. Na ekranie produktu
+  przycisk drugorzędny „Kup w Hebe” otwiera stronę w przeglądarce systemowej (`expo-web-browser`),
+  pod nim „Cena i dostępność w sklepie”.
+- **Dlaczego osobna kolumna, a nie `source_url`:** dziś adresy są te same, ale `source_url` mówi,
+  skąd są dane (i jest kluczem importu), a `shop_url` — gdzie kupić. Mogą się rozjechać, gdy dane
+  produktu przyjdą z innego źródła.
+- **Ze sklepu nic nie pobieramy** (ceny, zdjęcia, opisy) — D-57, D-80. Cena w aplikacji to poziom
+  z bazy Sa.Shy, aktualna jest w sklepie.
+- **Wynik (10.12.2026):** 42/42 z linkiem, 1 do sprawdzenia (SKIN1004 Hyalu-Cica SPF50 — adres nie
+  wspomina hialuronu), 10 sprawdzonych tylko marką i kategorią (nazwy linii bez polskiego
+  odpowiednika, np. PURI-SEBOGEL).
+- **Alternatywy:** `Linking.openURL` (wyrzuca z aplikacji do przeglądarki, trudniej wrócić),
+  wbudowany WebView (więcej kodu, ciasteczka sklepu w naszej aplikacji), linki afiliacyjne (konto
+  partnerskie — poza zakresem dyplomu).

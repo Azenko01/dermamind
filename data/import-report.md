@@ -84,3 +84,14 @@ pokazujemy dla nich jako „brak danych”, a wynik jako niepewny. Uzupełnienie
 | Pharmaceris Vita-Sensilium SPF30 | 6 |
 | Pharmaceris R Lipo-Rosalgin | 4 |
 | Pharmaceris R Calm-Rosalgin | 7 |
+
+## Linki „Kup w Hebe” (`data/hebe_urls.txt`)
+
+Z linkiem: 42 z 42. Zapisujemy tylko adres — ze sklepu nic nie pobieramy.
+Sprawdzenie: marka na początku adresu, słowo kategorii i te słowa nazwy, które umiemy przetłumaczyć.
+
+**Do sprawdzenia ręcznie (1):**
+
+- SKIN1004 Hyalu-Cica SPF50 — brak „hyalu” w adresie: https://www.hebe.pl/skin1004-lekki-nawilzajacy-krem-przeciwsloneczny-spf50-pa-15-ml-000000000000559289.html
+
+Sprawdzone tylko marką i kategorią (nazwa linii bez polskiego odpowiednika, 10): Hydro Lipidium Barrier Cream, Hydro Lipidium Serum, PURI-SEBOGEL, PURI-SEBOSTATIC, PURI-SEBOTONIQUE, Puri-Sensilium, Corneo-Sensilium, R Puri-Rosalgin, R Lipo-Rosalgin, R Calm-Rosalgin.

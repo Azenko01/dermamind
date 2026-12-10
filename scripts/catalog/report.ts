@@ -102,6 +102,28 @@ export function renderReport(c: Catalog, n: ImportCounts): string {
       '',
     );
   }
+  const withShop = c.products.filter((p) => p.shopUrl);
+  const doubtful = withShop.filter((p) => !p.shopUrlCheck!.ok);
+  const onlyBrand = withShop.filter((p) => p.shopUrlCheck!.ok && !p.shopUrlCheck!.checkedWords);
+  lines.push(
+    '## Linki „Kup w Hebe” (`data/hebe_urls.txt`)',
+    '',
+    `Z linkiem: ${withShop.length} z ${c.products.length}. Zapisujemy tylko adres — ze sklepu nic nie pobieramy.`,
+    'Sprawdzenie: marka na początku adresu, słowo kategorii i te słowa nazwy, które umiemy przetłumaczyć.',
+    '',
+    `**Do sprawdzenia ręcznie (${doubtful.length}):**`,
+    '',
+    ...(doubtful.length
+      ? doubtful.map(
+          (p) => `- ${p.brand} ${p.name} — ${p.shopUrlCheck!.doubts.join('; ')}: ${p.shopUrl}`,
+        )
+      : ['Brak.']),
+    '',
+    `Sprawdzone tylko marką i kategorią (nazwa linii bez polskiego odpowiednika, ${onlyBrand.length}): ` +
+      (onlyBrand.map((p) => p.name).join(', ') || 'brak') +
+      '.',
+    '',
+  );
   if (c.aliasConflicts.length || c.warnings.length) {
     lines.push(
       '## Ostrzeżenia',

@@ -52,11 +52,20 @@ export function PrimaryButton({ title, onPress, disabled, loading, icon, style }
 }
 
 /** White with a border ("Nie mam jeszcze", "Pomiń"). */
-export function SecondaryButton({ title, onPress, disabled, loading, icon, style }: ButtonProps) {
+export function SecondaryButton({
+  title,
+  onPress,
+  disabled,
+  loading,
+  icon,
+  style,
+  accessibilityHint,
+}: ButtonProps) {
   const { colors, sizes } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       disabled={disabled || loading}
       onPress={onPress}

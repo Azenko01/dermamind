@@ -316,6 +316,14 @@ export class ProductDetailDto extends ProductListItemDto {
   })
   imageCredit!: string | null;
 
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description:
+      'Curated products: shop page for the "Kup w Hebe" button (price and stock live there)',
+  })
+  shopUrl!: string | null;
+
   @ApiProperty({ type: String, nullable: true, description: 'EAN-13 / EAN-8' })
   barcode!: string | null;
 

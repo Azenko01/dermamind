@@ -8,6 +8,7 @@ import {
 } from '@dermamind/scoring';
 import { CATEGORY_MAP, DICTIONARY, PROBLEM_TO_CONCERN, type DictionaryEntry } from './dictionary';
 import type { SashaDb } from './sasha';
+import { checkShopUrl, SHOP_URL_PREFIX, type ShopUrlCheck } from './shop-urls';
 
 export interface CatalogIngredient {
   inci: string;
@@ -32,6 +33,10 @@ export interface CatalogProduct {
   barcodeSource: string | null;
   /** Open Beauty Facts front photo matched by `pnpm catalog:match-obf` (CC BY-SA), or null */
   imageUrl: string | null;
+  /** "Kup w Hebe" link from data/hebe_urls.txt (only the link — nothing fetched), or null */
+  shopUrl: string | null;
+  /** how well the link matches our brand and name; null when there is no link */
+  shopUrlCheck: ShopUrlCheck | null;
   /** canonical INCI names with their position in the full list */
   ingredients: { inci: string; position: number }[];
   /** where the full list came from (data/inci_full.json inciSource) and the filler's note */
@@ -99,6 +104,8 @@ export function buildCatalog(
   sasha: SashaDb,
   fullInci: FullInciEntry[],
   barcodes: BarcodeEntry[] = [],
+  /** data/hebe_urls.txt: product number (1-based, Sa.Sha order) → shop URL */
+  shopUrls: ReadonlyMap<number, string> = new Map(),
 ): Catalog {
   const ingredients = new Map<string, CatalogIngredient>();
   const byAlias = new Map<string, string>();
@@ -173,7 +180,20 @@ export function buildCatalog(
     }
     barcodeByUrl.set(b.url, { ean, source: b.source?.trim() || null, imageUrl });
   }
-  const products: CatalogProduct[] = sasha.products.map((p) => {
+  for (const id of shopUrls.keys()) {
+    if (id < 1 || id > sasha.products.length) {
+      warnings.push(`hebe_urls.txt: numer ${id} bez produktu — pominięty`);
+    }
+  }
+  const products: CatalogProduct[] = sasha.products.map((p, index) => {
+    let shopUrl = shopUrls.get(index + 1) ?? null;
+    if (shopUrl && !shopUrl.startsWith(SHOP_URL_PREFIX)) {
+      warnings.push(`Link do sklepu spoza ${SHOP_URL_PREFIX} (${p.name}) — pominięty`);
+      shopUrl = null;
+    }
+    const shopUrlCheck = shopUrl
+      ? checkShopUrl({ brand: p.brand, name: p.name, category: p.category }, shopUrl)
+      : null;
     const category = CATEGORY_MAP[p.category];
     if (!category) warnings.push(`Nieznana kategoria "${p.category}" (${p.name}) → other`);
     const name = p.name.startsWith(`${p.brand} `) ? p.name.slice(p.brand.length + 1) : p.name;
@@ -234,6 +254,8 @@ export function buildCatalog(
       barcode: barcodeByUrl.get(p.url)?.ean ?? null,
       barcodeSource: barcodeByUrl.get(p.url)?.source ?? null,
       imageUrl: barcodeByUrl.get(p.url)?.imageUrl ?? null,
+      shopUrl,
+      shopUrlCheck,
       ingredients: list,
     };
   });

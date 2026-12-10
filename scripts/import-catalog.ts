@@ -4,7 +4,8 @@
  *   pnpm import:catalog            (uses DATABASE_URL from apps/api/.env)
  *
  * Sources: data/final_db.sql (Sa.Sha: products, brands, prices, key ingredients, effects) and
- * data/inci_full.json (full ingredient lists) and data/barcodes.json (EANs, filled by hand).
+ * data/inci_full.json (full ingredient lists), data/barcodes.json (EANs) and data/hebe_urls.txt
+ * ("Kup w Hebe" links, "N) url" in Sa.Sha's order).
  * Writes data/import-report.md and
  * refreshes data/inci_missing.md.
  */
@@ -14,6 +15,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../apps/api/src/generated/prisma/client';
 import { buildCatalog, type BarcodeEntry, type FullInciEntry } from './catalog/build';
 import { readSashaDb } from './catalog/sasha';
+import { parseShopUrls } from './catalog/shop-urls';
 import { renderMissing, renderReport } from './catalog/report';
 import { writeCatalog } from './catalog/write';
 
@@ -34,7 +36,13 @@ async function main(): Promise<void> {
     ? (JSON.parse(readFileSync(data('barcodes.json'), 'utf8')) as BarcodeEntry[])
     : [];
 
-  const catalog = buildCatalog(sasha, fullInci, barcodes);
+  // "Kup w Hebe" links — read from the file only, the shop is never contacted
+  const shop = existsSync(data('hebe_urls.txt'))
+    ? parseShopUrls(readFileSync(data('hebe_urls.txt'), 'utf8'))
+    : { urls: new Map<number, string>(), errors: [] };
+
+  const catalog = buildCatalog(sasha, fullInci, barcodes, shop.urls);
+  catalog.warnings.push(...shop.errors.map((e) => `hebe_urls.txt: ${e}`));
 
   const prisma = new PrismaClient({
     adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
