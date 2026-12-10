@@ -175,6 +175,26 @@ describe('barcodes', () => {
     expect(dup.products[1]!.barcode).toBeNull();
     expect(dup.warnings[0]).toContain('dwa razy');
   });
+
+  it('takes photos from Open Beauty Facts only', () => {
+    const obf =
+      'https://images.openbeautyfacts.org/images/products/590/123/412/3457/front_pl.7.400.jpg';
+    const c = buildCatalog(
+      sasha,
+      [],
+      [
+        { url: 'https://example.com/a', ean: '5901234123457', imageUrl: obf },
+        {
+          url: 'https://example.com/b',
+          ean: '4006381333931',
+          imageUrl: 'https://shop.example/x.jpg',
+        },
+      ],
+    );
+    expect(c.products[0]!.imageUrl).toBe(obf);
+    expect(c.products[1]!.imageUrl).toBeNull();
+    expect(c.warnings[0]).toContain('spoza Open Beauty Facts');
+  });
 });
 
 describe('conflict rules', () => {

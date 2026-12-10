@@ -14,7 +14,8 @@
     "catalog:import-cosing": "tsx --conditions=source import-cosing.ts",
     "catalog:unknown-tokens": "tsx --conditions=source review-unknown-tokens.ts",
     "catalog:apply-alias-review": "tsx --conditions=source apply-alias-review.ts",
-    "catalog:attach-images": "tsx --conditions=source attach-images.ts"
+    "catalog:attach-images": "tsx --conditions=source attach-images.ts",
+    "catalog:match-obf": "tsx --conditions=source match-curated-obf.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "~0.133.0",

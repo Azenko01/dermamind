@@ -309,6 +309,13 @@ export class ProductDetailDto extends ProductListItemDto {
   })
   source!: ProductSourceKind;
 
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Who took the photo, shown under it as "Zdjęcie: …" (Open Beauty Facts, CC BY-SA)',
+  })
+  imageCredit!: string | null;
+
   @ApiProperty({ type: String, nullable: true, description: 'EAN-13 / EAN-8' })
   barcode!: string | null;
 

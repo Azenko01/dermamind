@@ -2503,6 +2503,11 @@
             ],
             "description": "curated = our catalogue, obf = Open Beauty Facts (show \"Dane: Open Beauty Facts (ODbL)\"), user = added by this user"
           },
+          "imageCredit": {
+            "type": "string",
+            "nullable": true,
+            "description": "Who took the photo, shown under it as \"Zdjęcie: …\" (Open Beauty Facts, CC BY-SA)"
+          },
           "barcode": {
             "type": "string",
             "nullable": true,
@@ -2565,6 +2570,7 @@
           "match",
           "sourceUrl",
           "source",
+          "imageCredit",
           "barcode",
           "isPolishMarket",
           "hasIngredientList",

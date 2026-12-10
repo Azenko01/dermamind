@@ -21,7 +21,8 @@
     "catalog:import-cosing": "pnpm --filter @dermamind/scripts catalog:import-cosing",
     "catalog:unknown-tokens": "pnpm --filter @dermamind/scripts catalog:unknown-tokens",
     "catalog:apply-alias-review": "pnpm --filter @dermamind/scripts catalog:apply-alias-review",
-    "catalog:attach-images": "pnpm --filter @dermamind/scripts catalog:attach-images"
+    "catalog:attach-images": "pnpm --filter @dermamind/scripts catalog:attach-images",
+    "catalog:match-obf": "pnpm --filter @dermamind/scripts catalog:match-obf"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
