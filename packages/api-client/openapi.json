@@ -2508,6 +2508,11 @@
             "nullable": true,
             "description": "Who took the photo, shown under it as \"Zdjęcie: …\" (Open Beauty Facts, CC BY-SA)"
           },
+          "labelImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Our own photo of the ingredient list on the package (\"Zdjęcie składu\")"
+          },
           "shopUrl": {
             "type": "string",
             "nullable": true,
@@ -2576,6 +2581,7 @@
           "sourceUrl",
           "source",
           "imageCredit",
+          "labelImageUrl",
           "shopUrl",
           "barcode",
           "isPolishMarket",

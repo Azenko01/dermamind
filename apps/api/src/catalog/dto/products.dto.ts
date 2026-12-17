@@ -319,6 +319,13 @@ export class ProductDetailDto extends ProductListItemDto {
   @ApiProperty({
     type: String,
     nullable: true,
+    description: 'Our own photo of the ingredient list on the package ("Zdjęcie składu")',
+  })
+  labelImageUrl!: string | null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
     description:
       'Curated products: shop page for the "Kup w Hebe" button (price and stock live there)',
   })

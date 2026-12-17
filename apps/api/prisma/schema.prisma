@@ -180,6 +180,8 @@ model Product {
   /// our own photo in data/images/ (file name), set by `pnpm catalog:attach-images`; wins over
   /// image_url, which imports (Open Beauty Facts) may overwrite
   ownImage     String?                  @map("own_image")
+  /// our own photo of the ingredient list on the package (`<EAN>-sklad.jpg`), same script
+  ownLabelImage String?                 @map("own_label_image")
   /// product page the data came from (unique key for the idempotent import)
   sourceUrl    String?                  @unique @map("source_url")
   /// curated: "Kup w Hebe" link from data/hebe_urls.txt — only the address, nothing is fetched

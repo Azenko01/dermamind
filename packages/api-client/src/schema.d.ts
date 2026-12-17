@@ -819,6 +819,8 @@ export interface components {
             source: "curated" | "obf" | "user";
             /** @description Who took the photo, shown under it as "Zdjęcie: …" (Open Beauty Facts, CC BY-SA) */
             imageCredit: string | null;
+            /** @description Our own photo of the ingredient list on the package ("Zdjęcie składu") */
+            labelImageUrl: string | null;
             /** @description Curated products: shop page for the "Kup w Hebe" button (price and stock live there) */
             shopUrl: string | null;
             /** @description EAN-13 / EAN-8 */

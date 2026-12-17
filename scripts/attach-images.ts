@@ -4,16 +4,18 @@
  *   pnpm catalog:attach-images            (files in data/images/)
  *   pnpm catalog:attach-images --dir path
  *
- * File name = EAN (5901234123457.jpg) or product id (id-42.jpg). JPEG, PNG or WebP, max 5 MB.
- * Sets products.own_image (wins over imported photos; imports never touch it) and clears it for
- * products whose file was removed. Photos are taken by the team — never downloaded from shops.
+ * File name = EAN (5901234123457.jpg) or product id (id-42.jpg); "-sklad" added = photo of the
+ * ingredient list (5901234123457-sklad.jpg). JPEG, PNG or WebP, max 5 MB.
+ * Sets products.own_image / own_label_image (own_image wins over imported photos; imports never
+ * touch them) and clears them for products whose file was removed. Photos are taken by the team —
+ * never downloaded from shops.
  */
 import { openSync, readdirSync, readSync, closeSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../apps/api/src/generated/prisma/client';
 import { loadDatabaseUrl } from './catalog/download';
-import { extensionMatches, imageTarget, imageType } from './catalog/images';
+import { extensionMatches, imageSide, imageTarget, imageType } from './catalog/images';
 
 const root = resolve(__dirname, '..');
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -27,6 +29,28 @@ function head(path: string): Uint8Array {
   return buf;
 }
 
+/** Points the column at the files and clears it where the file is gone. */
+async function link(
+  prisma: PrismaClient,
+  column: 'ownImage' | 'ownLabelImage',
+  files: ReadonlyMap<number, string>,
+): Promise<{ set: number; cleared: number }> {
+  let set = 0;
+  for (const [id, file] of files) {
+    const r = await prisma.product.updateMany({
+      // NULL-safe "is different" (NOT (own_image = x) is NULL for products without a photo)
+      where: { id, OR: [{ [column]: null }, { [column]: { not: file } }] },
+      data: { [column]: file },
+    });
+    set += r.count;
+  }
+  const cleared = await prisma.product.updateMany({
+    where: { [column]: { not: null }, id: { notIn: [...files.keys()] } },
+    data: { [column]: null },
+  });
+  return { set, cleared: cleared.count };
+}
+
 async function main(): Promise<void> {
   const i = process.argv.indexOf('--dir');
   const dir = resolve(i >= 0 ? process.argv[i + 1]! : resolve(root, 'data/images'));
@@ -37,7 +61,8 @@ async function main(): Promise<void> {
   const problems: string[] = [];
   const warnings: string[] = [];
   try {
-    const wanted = new Map<number, string>(); // product id → file
+    // product id → file
+    const wanted = { front: new Map<number, string>(), label: new Map<number, string>() };
     for (const file of files.sort()) {
       const target = imageTarget(file);
       if (!target) {
@@ -73,31 +98,22 @@ async function main(): Promise<void> {
         );
         continue;
       }
-      const other = wanted.get(product.id);
+      const linked = wanted[imageSide(file)];
+      const other = linked.get(product.id);
       if (other) {
         problems.push(
           `${file}: produkt ${product.id} ma już zdjęcie ${other} — zostawiamy pierwsze`,
         );
         continue;
       }
-      wanted.set(product.id, file);
+      linked.set(product.id, file);
     }
 
-    let set = 0;
-    for (const [id, ownImage] of wanted) {
-      const r = await prisma.product.updateMany({
-        // NULL-safe "is different" (NOT (own_image = x) is NULL for products without a photo)
-        where: { id, OR: [{ ownImage: null }, { ownImage: { not: ownImage } }] },
-        data: { ownImage },
-      });
-      set += r.count;
-    }
-    const cleared = await prisma.product.updateMany({
-      where: { ownImage: { not: null }, id: { notIn: [...wanted.keys()] } },
-      data: { ownImage: null },
-    });
+    const front = await link(prisma, 'ownImage', wanted.front);
+    const label = await link(prisma, 'ownLabelImage', wanted.label);
     console.log(
-      `${files.length} files: ${wanted.size} linked (${set} changed), ${cleared.count} photos removed, ` +
+      `${files.length} files: ${wanted.front.size} product photos (${front.set} changed, ${front.cleared} removed), ` +
+        `${wanted.label.size} ingredient list photos (${label.set} changed, ${label.cleared} removed), ` +
         `${problems.length} skipped`,
     );
     for (const w of warnings) console.log(`  uwaga: ${w}`);

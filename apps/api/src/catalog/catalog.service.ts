@@ -401,6 +401,7 @@ function toDetail(
     sourceUrl: product.sourceUrl,
     source: product.source,
     imageCredit: productImageCredit(product),
+    labelImageUrl: ownImageUrl(product.ownLabelImage),
     // only our catalogue links to a shop; OBF/user rows never carry one
     shopUrl: product.source === 'curated' ? product.shopUrl : null,
     barcode: product.barcode ?? product.userBarcode,
@@ -427,7 +428,11 @@ export function summary(m: MatchResult): MatchSummaryDto {
 
 /** Our own photo wins over an imported one; relative URL — the app adds the API address. */
 export function productImageUrl(p: { ownImage: string | null; imageUrl: string | null }) {
-  return p.ownImage ? `/v1/product-images/${encodeURIComponent(p.ownImage)}` : p.imageUrl;
+  return ownImageUrl(p.ownImage) ?? p.imageUrl;
+}
+
+function ownImageUrl(file: string | null): string | null {
+  return file ? `/v1/product-images/${encodeURIComponent(file)}` : null;
 }
 
 /** Imported photos need a credit line (Open Beauty Facts: CC BY-SA); our own photos don't. */
