@@ -1011,3 +1011,27 @@ rozpoznanych (krok 5 w `data/obf-import-report.md`).
 - **Alternatywy:** `Linking.openURL` (wyrzuca z aplikacji do przeglądarki, trudniej wrócić),
   wbudowany WebView (więcej kodu, ciasteczka sklepu w naszej aplikacji), linki afiliacyjne (konto
   partnerskie — poza zakresem dyplomu).
+
+### D-83. Produkty przepisane z opakowań (zdjęcia od zespołu)
+
+- **Decyzja:** 43 nowe produkty (głównie makijaż, usta, paznokcie) dodane na podstawie par zdjęć
+  przód + tył dostarczonych przez członka zespołu. Dane są w `data/team-products.json`: skład
+  dokładnie tak, jak na opakowaniu, EAN tylko z poprawną sumą kontrolną, a to, czego nie widać —
+  puste i opisane w `notes`. Importuje je ten sam `pnpm import:catalog` (`source = curated`, klucz
+  `team:dro12`), raport: `data/team-products-report.md`. Duplikaty (EAN albo marka + nazwa) pomijamy.
+- **Składniki** dopasowujemy do całego słownika w bazie (OBF, CosIng), a nie tylko do ręcznego.
+  Nierozpoznana nazwa zostaje nierozpoznana, a skład jest wtedy „niepełny”. Gdy zapisu nie da się
+  podzielić po przecinkach (mieszanki „Glicerol/ Peptyd”, dwie formuły w pudełku), obok oryginału
+  jest pole `inciNames` z rozdzielonymi nazwami.
+- **Kategoria** decyduje o rutynie: makijaż, brwi, rzęsy i lakiery to `makeup`, pomadki ochronne i
+  preparat do skórek — `body_care`, więc nie trafiają do planu pielęgnacji twarzy.
+- **Zdjęcie składu:** druga kolumna `products.own_label_image`, plik z dopiskiem `-sklad`, sekcja
+  „Zdjęcie składu” na ekranie produktu. Użytkownik może sam porównać listę z opakowaniem.
+- **Prawa do zdjęć:** obowiązuje D-80 — tylko zdjęcia zrobione przez zespół, bez podpisu. Według
+  zespołu te zdjęcia są własne, ale metadane części plików wskazują na gotowe packshoty (eksport z
+  Photoshopa i InDesigna, lata 2015–2026). Do wyjaśnienia pochodzenia zdjęcia są podłączone tylko
+  lokalnie i nie ma ich w publicznym repozytorium.
+- **Przy okazji:** „BHA” w składzie to przeciwutleniacz butylated hydroxyanisole, a słownik traktował
+  go jak kwas salicylowy. Teraz to osobny składnik.
+- **Alternatywy:** import przez formularz „dodaj produkt” w aplikacji (43 razy ręcznie, produkt
+  prywatny użytkownika), osobna tabela zdjęć (na razie wystarczą dwa zdjęcia na produkt).

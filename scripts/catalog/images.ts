@@ -4,7 +4,8 @@
  * File name = what the photo is of:
  *   5901234123457.jpg   EAN-13 (or EAN-8) of a catalogue product
  *   id-42.jpg / 42.jpg  product id (when the product has no barcode)
- * Anything after "-" or "_" is free (a new version: 5901234123457-v2.jpg, id-42_tyl.jpg).
+ * "-sklad" right after it = the ingredient list on the package ("Zdjęcie składu"); anything else
+ * after "-" or "_" is free (a new version: 5901234123457-v2.jpg, id-42-sklad-v2.jpg).
  */
 import { isValidEan } from '@dermamind/scoring';
 
@@ -20,6 +21,11 @@ export function imageTarget(file: string): ImageTarget | null {
   if (ean && isValidEan(ean)) return { kind: 'ean', ean };
   const id = /^(?:id-)?(\d{1,7})(?:[-_].*)?$/i.exec(stem);
   return id ? { kind: 'id', id: Number(id[1]) } : null;
+}
+
+/** front = the product photo, label = the ingredient list on the package */
+export function imageSide(file: string): 'front' | 'label' {
+  return /^(?:id-)?\d+[-_]sklad(?:[-_.]|$)/i.test(file) ? 'label' : 'front';
 }
 
 /** The real format from the first bytes — the extension alone can lie. */

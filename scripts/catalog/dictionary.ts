@@ -81,9 +81,16 @@ const BASE: DictionaryEntry[] = [
   {
     inci: 'SALICYLIC ACID',
     display: 'Salicylic Acid',
-    aliases: ['Kwas salicylowy', 'BHA'],
+    aliases: ['Kwas salicylowy'],
     functions: ['exfoliant'],
     irritationRisk: 1,
+  },
+  {
+    // on a label "BHA" is this antioxidant, not the beta hydroxy acid (salicylic acid above)
+    inci: 'BHA',
+    display: 'BHA (butylated hydroxyanisole)',
+    aliases: ['Butylated Hydroxyanisole'],
+    functions: ['antioxidant'],
   },
   {
     inci: 'SODIUM HYALURONATE',

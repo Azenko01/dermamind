@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extensionMatches, imageTarget, imageType } from './images';
+import { extensionMatches, imageSide, imageTarget, imageType } from './images';
 
 describe('imageTarget', () => {
   it('reads an EAN or a product id from the file name', () => {
@@ -18,6 +18,16 @@ describe('imageTarget', () => {
     expect(imageTarget('42.gif')).toBeNull();
     expect(imageTarget('../42.jpg')).toBeNull();
     expect(imageTarget('id 42.jpg')).toBeNull();
+  });
+});
+
+describe('imageSide', () => {
+  it('tells the photo of the ingredient list from the product photo', () => {
+    expect(imageSide('5901234123457-sklad.jpg')).toBe('label');
+    expect(imageSide('id-42_sklad-v2.jpg')).toBe('label');
+    expect(imageSide('5901234123457.jpg')).toBe('front');
+    expect(imageSide('id-42-v2.jpg')).toBe('front');
+    expect(imageTarget('id-42-sklad.jpg')).toEqual({ kind: 'id', id: 42 });
   });
 });
 

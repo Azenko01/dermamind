@@ -1,0 +1,506 @@
+[
+  {
+    "id": "dro1",
+    "brand": "LaLaRecipe",
+    "name": "Yuzu Vita-C Ampoule",
+    "category": "serum",
+    "size": "50 ml",
+    "ean": null,
+    "inci": "Citrus Junos Fruit Extract, Butylene Glycol, Propanediol, Niacinamide, 1,2-Hexanediol, Glycereth-26, Diethoxyethyl Succinate, Trehalose, 3-O-Ethyl Ascorbic Acid, Glycerin, Citrus Junos Fruit Oil, Salix Alba (Willow) Bark Extract, Glycolic Acid, Gluconolactone, Macadamia Ternifolia Seed Oil, Hydrogenated Lecithin, Polyglyceryl-10 Stearate, Caprylic/Capric Triglyceride, Bisabolol, Camellia Japonica Flower Extract, Centella Asiatica Extract, Polygonum Cuspidatum Root Extract, Scutellaria Baicalensis Root Extract, Dipotassium Glycyrrhizate, Camellia Sinensis Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Citrus Unshiu Peel Extract, Brassica Campestris (Rapeseed) Sterols, Cholesterol, Glycereth-25 PCA Isostearate, Panthenol, Sodium Ascorbyl Phosphate, Biotin, Beta-Carotene, Linoleic Acid, Riboflavin, Thiamine HCl, Folic Acid, Pyridoxine, Tocopherol, Cyanocobalamin, Ceramide NS, Ceramide NP, Ceramide EOP, Gardenia Florida Fruit Extract, Potassium Cetyl Phosphate, Polyglyceryl-10 Oleate, Dextrin, Sodium Polyacryloyldimethyl Taurate, Carbomer, Hydroxyethylcellulose, Water, Tromethamine, Disodium EDTA, Phytosteryl/Behenyl/Octyldodecyl Lauroyl Glutamate, Parfum, Limonene, Linalool.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro2",
+    "brand": "Regenerum",
+    "name": "Regeneracyjne serum do rzęs i brwi",
+    "category": "makeup",
+    "size": "4 ml + 7 ml",
+    "ean": null,
+    "inci": "Serum z eyelinerem: Aqua, Panthenol, Propanediol, Glycerin/ Myristoyl Pentapeptide-17, Glycerin/ Myristoyl Hexapeptide-16, Propylene Glycol, Arginine, Glycerin/ Euphrasia Officinalis Extract, Phenoxyethanol/ Ethylhexylglycerin, Biotin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Disodium EDTA. Serum ze szczoteczką: Aqua, Ricinus Communis Seed Oil, Polyacrylamide/ Hydrogenated Polydecene/ Laureth-7, Glycerin/ Panthenol/ Biotinoyl Tripeptide-1, Propylene Glycol, Aloe Barbadensis Leaf Juice, Phenoxyethanol/ Ethylhexylglycerin, Disodium EDTA, Tocopherol.",
+    "inciNames": "Aqua, Panthenol, Propanediol, Glycerin, Myristoyl Pentapeptide-17, Myristoyl Hexapeptide-16, Propylene Glycol, Arginine, Euphrasia Officinalis Extract, Phenoxyethanol, Ethylhexylglycerin, Biotin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Disodium EDTA, Ricinus Communis Seed Oil, Polyacrylamide, Hydrogenated Polydecene, Laureth-7, Biotinoyl Tripeptide-1, Aloe Barbadensis Leaf Juice, Tocopherol",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "dwie formuły w jednym opakowaniu — składy połączone"
+    ]
+  },
+  {
+    "id": "dro3",
+    "brand": "Dermika",
+    "name": "Eternal Skin Longevity zaawansowany krem SPF 50 na dzień",
+    "category": "sunscreen",
+    "size": "50 ml",
+    "ean": "5902169069780",
+    "inci": "Aqua (Water), Propanediol, Dibutyl Adipate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Salicylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, C13-15 Alkane, Ethylhexyl Triazone, Cetearyl Alcohol, Phenylbenzimidazole Sulfonic Acid, Dicaprylyl Carbonate, Potassium Cetyl Phosphate, Titanium Dioxide, Glyceryl Stearate SE, 1,2-Hexanediol, Dimethicone, Collagen Extract, Lactobacillus Ferment, Xanthohumol, Beta-Sitosterol, Sodium DNA, Hydrolyzed Collagen, Collagen, Collagen Amino Acids, Soluble Collagen, Atelocollagen, Potassium Myristoyl Hydrolyzed Collagen, Rosin Hydrolyzed Collagen, Soluble Collagen Crosspolymer, Caprylic/Capric Triglyceride, Glycine Soja (Soybean) Oil, Squalene, Polyacrylate Crosspolymer-6, Potassium Hydroxide, Xanthan Gum, Stearic Acid, Alumina, Disodium EDTA, Ascorbyl Palmitate, Tocopherol, Polyhydroxystearic Acid, Phenoxyethanol, Ethylhexylglycerin, Parfum, Tetramethyl Acetyloctahydronaphthalenes, Linalyl Acetate, Methyl Salicylate, Geranyl Acetate.",
+    "notes": []
+  },
+  {
+    "id": "dro4",
+    "brand": "Carbon Theory",
+    "name": "Vaporeize 20% Niacinamide Serum",
+    "category": "serum",
+    "size": "30 ml",
+    "ean": "0794995028155",
+    "inci": "Aqua (Water, Eau), Niacinamide, Propanediol, Butylene Glycol, Glycerin, Zinc PCA, Xanthan Gum, Citric Acid, Disodium EDTA, Potassium Sorbate, Sodium Benzoate.",
+    "notes": []
+  },
+  {
+    "id": "dro5",
+    "brand": "Carbon Theory",
+    "name": "Anti-Breakout Facial Cleansing Gel",
+    "category": "cleanser",
+    "size": "150 ml",
+    "ean": "0604565814388",
+    "inci": "Aqua (Water, Eau), Decyl Glucoside, Glycerin, Polysorbate 20,Polyglyceryl-4 Caprate, Lauryl Glucoside, Carbomer, Charcoal Powder, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Shea Butter Glycereth-8 Esters, Salicylic Acid, Sodium Hydroxide, Sodium Phytate, Sorbic Acid, Benzyl Alcohol, Limonene.",
+    "inciNames": "Aqua (Water, Eau), Decyl Glucoside, Glycerin, Polysorbate 20, Polyglyceryl-4 Caprate, Lauryl Glucoside, Carbomer, Charcoal Powder, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Shea Butter Glycereth-8 Esters, Salicylic Acid, Sodium Hydroxide, Sodium Phytate, Sorbic Acid, Benzyl Alcohol, Limonene",
+    "notes": []
+  },
+  {
+    "id": "dro6",
+    "brand": "AA",
+    "name": "Aloes Pink Make-up Spray 2w1",
+    "category": "makeup",
+    "size": "100 ml",
+    "ean": "5900116097916",
+    "inci": "Aqua, VP/VA Copolymer, Pentylene Glycol, Betaine, Hyaluronic Acid, 3-O-Ethyl Ascorbic Acid, Aloe Vera Leaf Extract, Allantoin, Glycerin, Panthenol, Sodium Hydroxide, Phenoxyethanol, Polysorbate 20, Ethylhexylglycerin, Parfum, Dimethyl Phenethyl Acetate, Terpineol.",
+    "frontPhoto": false,
+    "notes": [
+      "POMYLONA PARA ZDJĘĆ: dro6-1 (przód) to Geek & Gorgeous „A-Game 5” 0.05% Retinal Serum 30 ml, a dro6 (tył) to AA Aloes Pink Make-up Spray 2w1. Dodany jest tylko produkt z tyłu, bez zdjęcia frontu; serum Geek & Gorgeous nie ma składu ani EAN, więc nie zostało dodane"
+    ]
+  },
+  {
+    "id": "dro7",
+    "brand": "Eveline Cosmetics",
+    "name": "Liquid Camouflage korektor 01 Light Porcelain",
+    "category": "makeup",
+    "size": "6,8 ml",
+    "ean": "5903416038146",
+    "inci": "Aqua (Water), Dimethicone, Butylene Glycol, Isododecane, VP/Hexadecene Copolymer, Glycerin, Polybutene, Polyglyceryl-4 Isostearate, Cetyl PEG/PPG-10/1 Dimethicone, Hexyl Laurate, Sodium Chloride, Cera Alba, Tocopheryl Acetate, Butyrospermum Parkii Butter, Sodium Hyaluronate, Disteardimonium Hectorite, Propylene Carbonate, Simmondsia Chinensis Seed Oil, Silica, PEG/PPG-18/18 Dimethicone, Panthenol, Ascorbic Acid, Ascorbyl Palmitate, Citric Acid, PEG-8, Tocopherol, Magnesium Sulfate, Disodium EDTA, Xanthan Gum, Trimethylsiloxysilicate, Ethylhexylglycerin, Phenoxyethanol, Parfum (Fragrance), Hexyl Cinnamal, Linalool, Tetramethyl Acetyloctahydronaphthalenes, Terpineol, Dimethyl Phenethyl Acetate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Trimethoxycaprylylsilane, Triethoxycaprylylsilane, Aluminum Hydroxide, Alumina, Magnesium Oxide. May contain: CI 77891, CI 77491, CI 77492, CI 77499.",
+    "notes": []
+  },
+  {
+    "id": "dro8",
+    "brand": "Eveline Cosmetics",
+    "name": "Better Than Perfect podkład 01 Ivory",
+    "category": "makeup",
+    "size": "30 ml",
+    "ean": "5903416037767",
+    "inci": "Aqua (Water), Dimethicone, Isododecane, PEG-10 Dimethicone, Trimethylsiloxysilicate, Propanediol, Alcohol Denat., Glycerin, Dimethicone Crosspolymer, Disteardimonium Hectorite, Synthetic Wax, Tocopheryl Acetate, Sodium Hyaluronate, Maris Aqua, Vegetable Collagen, Leuconostoc/Radish Root Ferment Filtrate, Ascorbyl Tetraisopalmitate, Helianthus Annuus Seed Oil, Squalane, Hydrolyzed Algin, Magnesium Sulfate, Sodium Chloride, Propylene Carbonate, Triethoxycaprylylsilane, Phenoxyethanol, Parfum (Fragrance), Aluminum Hydroxide, Ethylhexylglycerin, Phenethyl Alcohol, Sucrose, Benzyl Alcohol, Limonene. +/-: CI 77891 (Titanium Dioxide), CI 77492 (Iron Oxide), CI 77491 (Iron Oxide), CI 77499 (Iron Oxide).",
+    "notes": [
+      "nazwy przy krawędzi tubki są ścieśnione — warto porównać z opakowaniem"
+    ]
+  },
+  {
+    "id": "dro9",
+    "brand": "Missha",
+    "name": "M Perfect Cover BB Cream EX SPF42 No.19",
+    "category": "makeup",
+    "size": null,
+    "ean": null,
+    "inci": "Water (Aqua), Cyclopentasiloxane, Ethylhexyl Methoxycinnamate, Zinc Oxide, Propylene Glycol, Titanium Dioxide, Caprylic/Capric Triglyceride, PEG-10 Dimethicone, Glycerin, Arbutin, Cetyl PEG/PPG-10/1 Dimethicone, Paraffinum Liquidum, Polyethylene, Talc, Phenyl Trimethicone, Synthetic Beeswax, Sodium Chloride, CI 77492, Parfum, Methylparaben, CI 77491, Dimethicone, Macadamia Integrifolia Seed Oil, Propylparaben, Rosa Canina Fruit Oil, Squalane, Simmondsia Chinensis Seed Oil, CI 77499, Disodium EDTA, Adenosine, Butylene Glycol, Ceramide NP, Fagus Sylvatica Bud Extract, Hydrolyzed Collagen, Laminaria Japonica Extract, Hizikia Fusiforme Extract, Rosmarinus Officinalis Leaf Extract, Chamomilla Recutita Flower Extract, Caprylyl Glycol, Benzyl Alcohol, 1,2-Hexanediol, Caprylhydroxamic Acid, Sodium Hyaluronate, Phenoxyethanol, Benzoic Acid, Tropolone, Benzyl Salicylate, Alpha-Isomethyl Ionone, Hexyl Cinnamal, Limonene, Citronellol, Hydroxycitronellal, Linalool.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach",
+      "drugie zdjęcie to sam tekst składu na białym tle, nie opakowanie"
+    ]
+  },
+  {
+    "id": "dro10",
+    "brand": "L'Oréal Paris",
+    "name": "Infaillible 3-Second Setting Mist",
+    "category": "makeup",
+    "size": "75 ml",
+    "ean": null,
+    "inci": "ALCOHOL DENAT. • DIMETHYL ETHER • AQUA / WATER • VA/CROTONATES/VINYL NEODECANOATE COPOLYMER • AMINOMETHYL PROPANOL • TRIETHYL CITRATE • BENZYL S[nieczytelne] • LINALOOL • BENZYL ALCOHOL • ALPHA-ISOMETHYL IONONE • OCTYLACRYLAMIDE/ACRYLATES/BUTYLAMINOETHYL METHACRYLATE COPOLYMER • CITRONELLOL • HEXYL CINNAMAL • PARFUM / FRAGRANCE.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "nieczytelna 7. pozycja składu: widać „BENZYL S…” na krzywiźnie puszki; pozostałe nazwy przy prawej krawędzi odczytane z trudem — sprawdzić z opakowaniem"
+    ]
+  },
+  {
+    "id": "dro11",
+    "brand": "Eveline Cosmetics",
+    "name": "SOS Lash Booster serum do rzęs 5w1",
+    "category": "makeup",
+    "size": "10 ml",
+    "ean": "5907609395283",
+    "inci": "Aqua/Water, Paraffin, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera Cera, Stearic Acid, Bis-PEG-12 Dimethicone Beeswax, Propylene Glycol, Triethanolamine, Glyceryl Dibehenate, Tribehenin, Glyceryl Behenate, Cetearyl Alcohol, Ceteareth-20, Sodium Hyaluronate, Hydroxyethylcellulose, Phenoxyethanol, Methylparaben, Ethylparaben, Butylparaben, Propylparaben, Hydrolyzed Soy Protein, DMDM Hydantoin, Argania Spinosa Kernel Oil, Panthenol, EDTA.",
+    "notes": []
+  },
+  {
+    "id": "dro12",
+    "brand": "Eveline Cosmetics",
+    "name": "Extension Volume 4D tusz do rzęs wydłużenie i podkręcenie",
+    "category": "makeup",
+    "size": "10 ml",
+    "ean": "5907609339096",
+    "inci": "Aqua, Synthetic Beeswax, Paraffin, CI 77499, Acacia Senegal Gum, Stearic Acid, Triethanolamine, Palmitic Acid, Butylene Glycol, Copernicia Cerifera Cera, Glyceryl Stearate, Polybutene, VP/Eicosene Copolymer, Oryza Sativa Bran Wax, Hydrogenated Rice Bran Wax, Hydroxyethylcellulose, Myristic Acid, Arachidic Acid, Behenic Acid, Oleic Acid, Phenoxyethanol, Methylparaben, Propylparaben.",
+    "notes": [
+      "EAN odczytany z cyfr pod kodem (kod częściowo poza kadrem), suma kontrolna poprawna"
+    ]
+  },
+  {
+    "id": "dro13",
+    "brand": "Delia Cosmetics",
+    "name": "Eyebrow Expert tradycyjna henna do brwi 4.0 brązowy",
+    "category": "makeup",
+    "size": null,
+    "ean": null,
+    "inci": "Proszek: Calcium Carbonate, Cellulose Gum, p-Aminophenol, Toluene-2,5-Diamine Sulfate. Aktywator: Aqua, Cetearyl Alcohol, Hydrogen Peroxide, Glycerin, Ceteareth-20, Phosphoric Acid, Tetrasodium Pyrophosphate, Disodium EDTA, Sodium Stannate.",
+    "inciNames": "Calcium Carbonate, Cellulose Gum, p-Aminophenol, Toluene-2,5-Diamine Sulfate, Aqua, Cetearyl Alcohol, Hydrogen Peroxide, Glycerin, Ceteareth-20, Phosphoric Acid, Tetrasodium Pyrophosphate, Disodium EDTA, Sodium Stannate",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach",
+      "dwie części (proszek + aktywator) — składy połączone"
+    ]
+  },
+  {
+    "id": "dro14",
+    "brand": "Lirene",
+    "name": "Magic Make Up CC nawilżający krem koloryzujący",
+    "category": "makeup",
+    "size": "36 ml",
+    "ean": "5900717765399",
+    "inci": "Aqua (Water), CI 77891 (Titanium Dioxide), Triethylhexanoin, Glycerin, Dicaprylyl Ether, Isododecane, Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone, Pentylene Glycol, Phenyl Trimethicone, Cetyl PEG/PPG-10/1 Dimethicone, Isopropyl Palmitate, Mica, CI 77492 (Iron Oxides), Polyglyceryl-2 Dipolyhydroxystearate, Aphanizomenon Flos-aquae Extract, Tocopheryl Acetate, Tocopherol, Magnesium Sulfate, Polyester-1, Disteardimonium Hectorite, Silica Dimethyl Silylate, Aluminum Hydroxide, Ethylhexylglycerin, Hydrogenated Starch Hydrolysate, Triethoxycaprylylsilane, Phenoxyethanol, Potassium Sorbate, Parfum (Fragrance), Tetramethyl Acetyloctahydronaphthalenes, Limonene, Pinene, Terpineol, CI 77491 (Iron Oxides), CI 77499 (Iron Oxides).",
+    "notes": []
+  },
+  {
+    "id": "dro15",
+    "brand": "Eveline Cosmetics",
+    "name": "Wonder Match BB Cream SPF 50 02 Vanilla",
+    "category": "makeup",
+    "size": "30 ml",
+    "ean": "5903416091783",
+    "inci": "Aqua, Ethylhexyl Methoxycinnamate, Ethylhexyl Salicylate, Titanium Dioxide, Cetyl PEG/PPG-10/1 Dimethicone, C13-15 Alkane, Dimethicone, Butylene Glycol, Isododecane, Glycerin, Zinc Oxide, Trimethylsiloxysilicate, PEG-10 Dimethicone, Polyglyceryl-4 Isostearate, Cera Alba, Silica, Silica Dimethyl Silylate, Magnesium Sulfate, Polyhydroxystearic Acid, Sodium Chloride, Niacinamide, Collagen Amino Acids, Squalane, Acacia Seyal Gum Extract, Centella Asiatica Leaf Extract, Hydrolyzed Vegetable Protein, Leuconostoc/Radish Root Ferment Filtrate, Sodium DNA, Ceramide NP, Ceramide AP, Ceramide EOP, Sodium Hyaluronate, Phytosphingosine, Phenoxyethanol, Ethylhexylglycerin, Triethoxycaprylylsilane, Alumina, Stearic Acid, Disteardimonium Hectorite, Aluminum Hydroxide, Parfum, Propanediol, Cholesterol, Propylene Carbonate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Sodium Lauroyl Lactylate, Xanthan Gum, Carbomer, 1,2-Hexanediol, Potassium Sorbate, Sodium Benzoate, Citric Acid, BHT, Benzyl Salicylate, Hydroxycitronellal, Hexyl Cinnamal, Linalool, Hexamethylindanopyran, Tetramethyl Acetyloctahydronaphthalenes, CI 77891, CI 77492, CI 77491, CI 77499.",
+    "notes": []
+  },
+  {
+    "id": "dro16",
+    "brand": "Eveline Cosmetics",
+    "name": "Celebrities Beauty puder mineralny 20 Transparent",
+    "category": "makeup",
+    "size": "9 g",
+    "ean": "5907609333254",
+    "inci": "Talc, Titanium Dioxide, Mica, Parafinum Liquidum, Ethylhexyl Hydroxystearate, Zinc Stearate, Theobroma Cacao Seed Butter, Camellia Sinensis Leaf Oil, Phenoxyethanol, Ethylhexylglycerin, Silk. May contain (+/-) CI 77491, CI 77492, CI 77499",
+    "inciNames": "Talc, Titanium Dioxide, Mica, Paraffinum Liquidum, Ethylhexyl Hydroxystearate, Zinc Stearate, Theobroma Cacao Seed Butter, Camellia Sinensis Leaf Oil, Phenoxyethanol, Ethylhexylglycerin, Silk",
+    "notes": [
+      "literówka producenta („Parafinum”) przepisana tak jak na opakowaniu"
+    ]
+  },
+  {
+    "id": "dro17",
+    "brand": "Nivea",
+    "name": "Blackberry Shine pielęgnująca pomadka do ust",
+    "category": "body_care",
+    "size": null,
+    "ean": null,
+    "inci": "Helianthus Annuus Hybrid Oil (Sunflower Oil), Ricinus Communis Seed Oil (Castor Oil), Helianthus Annuus Seed Cera (Sunflower Wax), Hydrogenated Rapeseed Oil, Butyrospermum Parkii Butter (Shea Butter), Aroma, Tocopherol (Vitamin E), Ascorbyl Palmitate (Vitamin C Derivate), Helianthus Annuus Seed Oil, Lecithin (Sunflower Lecithin), CI 15850, CI 77891, CI 77491, CI 42090",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro18",
+    "brand": "Eveline Cosmetics",
+    "name": "Paleta cieni do powiek 05 Essential Rose",
+    "category": "makeup",
+    "size": "9,6 g",
+    "ean": "5903416015871",
+    "inci": "Talc, Mica, Magnesium Myristate, Kaolin, Paraffinum Liquidum, Ethylhexyl Palmitate, Polyisobutene, Phenoxyethanol +/- Aluminum Hydroxide, CI 77891, CI 77491, CI 77492, CI 77499, CI 77742, CI 16035, CI 77742.",
+    "notes": []
+  },
+  {
+    "id": "dro19",
+    "brand": "Manucurist",
+    "name": "Ready. Set. Shine. duo lakierów Active Shine Icy + Active Glow Blueberry",
+    "category": "makeup",
+    "size": "2 x 8 ml",
+    "ean": null,
+    "inci": "ACTIVE SHINE ICY: BUTYL ACETATE, ETHYL ACETATE, NITROCELLULOSE, ACETYL TRIBUTYL CITRATE, ADIPIC ACID/NEOPENTYL GLYCOL/TRIMELLITIC ANHYDRIDE COPOLYMER, ISOPROPYL ALCOHOL, SILICA, CALCIUM SODIUM BOROSILICATE, ACRYLATES COPOLYMER, GLYCOLIC ACID, ETOCRYLENE, HEXANAL, AQUA (WATER), CI 77891 (TITANIUM DIOXIDE), GLYCERIN, TIN OXIDE, SORBIC ACID, BETA VULGARIS EXTRACT (BETA VULGARIS (BEET) ROOT EXTRACT), CITRIC ACID, ALUMINUM HYDROXIDE, TRIETHOXYCAPRYLYLSILANE, SODIUM BENZOATE, POTASSIUM SORBATE, TOCOPHEROL, CI 60725 (VIOLET 2). ACTIVE GLOW BLUEBERRY: ETHYL ACETATE, BUTYL ACETATE, NITROCELLULOSE, ADIPIC ACID/NEOPENTYL GLYCOL/TRIMELLITIC ANHYDRIDE COPOLYMER, ACETYL TRIBUTYL CITRATE, ALCOHOL, GLYCOLIC ACID, CAPRYLIC/CAPRIC TRIGLYCERIDE, ETOCRYLENE, PRUNUS AMYGDALUS DULCIS (SWEET ALMOND) OIL, GLYCERIN, AQUA (WATER), CI 15850 (RED 6 LAKE), ISOPROPYL ALCOHOL, HIBISCUS SABDARIFFA FLOWER EXTRACT, LACTOBACILLUS FERMENT, CI 60725 (VIOLET 2), VITIS VINIFERA FRUIT EXTRACT, VACCINIUM MYRTILLUS FRUIT EXTRACT, RUBUS IDAEUS (RASPBERRY) LEAF EXTRACT, TOCOPHEROL",
+    "inciNames": "BUTYL ACETATE, ETHYL ACETATE, NITROCELLULOSE, ACETYL TRIBUTYL CITRATE, ADIPIC ACID/NEOPENTYL GLYCOL/TRIMELLITIC ANHYDRIDE COPOLYMER, ISOPROPYL ALCOHOL, SILICA, CALCIUM SODIUM BOROSILICATE, ACRYLATES COPOLYMER, GLYCOLIC ACID, ETOCRYLENE, HEXANAL, AQUA (WATER), CI 77891 (TITANIUM DIOXIDE), GLYCERIN, TIN OXIDE, SORBIC ACID, BETA VULGARIS ROOT EXTRACT, CITRIC ACID, ALUMINUM HYDROXIDE, TRIETHOXYCAPRYLYLSILANE, SODIUM BENZOATE, POTASSIUM SORBATE, TOCOPHEROL, CI 60725 (VIOLET 2), ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, PRUNUS AMYGDALUS DULCIS (SWEET ALMOND) OIL, CI 15850 (RED 6 LAKE), HIBISCUS SABDARIFFA FLOWER EXTRACT, LACTOBACILLUS FERMENT, VITIS VINIFERA FRUIT EXTRACT, VACCINIUM MYRTILLUS FRUIT EXTRACT, RUBUS IDAEUS (RASPBERRY) LEAF EXTRACT",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "dwa lakiery w zestawie — składy połączone"
+    ]
+  },
+  {
+    "id": "dro20",
+    "brand": "Missha",
+    "name": "M Perfect Cover BB Cream EX SPF42 No.23",
+    "category": "makeup",
+    "size": null,
+    "ean": null,
+    "inci": "WATER (AQUA), CYCLOPENTASILOXANE, ETHYLHEXYL METHOXYCINNAMATE, ZINC OXIDE, PROPYLENE GLYCOL, TITANIUM DIOXIDE, CAPRYLIC/CAPRIC TRIGLYCERIDE, PEG-10 DIMETHICONE, GLYCERIN, ARBUTIN, CETYL PEG/PPG-10/1 DIMETHICONE, MINERAL OIL, POLYETHYLENE, TALC, BEESWAX (CERA ALBA), PHENYL TRIMETHICONE, IRON OXIDES (CI 77492), SODIUM CHLORIDE, IRON OXIDES (CI 77499), IRON OXIDES (CI 77491), FRAGRANCE (PARFUM), METHYLPARABEN, DIMETHICONE, MACADAMIA TERNIFOLIA SEED OIL, PROPYLPARABEN, ROSA CANINA FRUIT OIL, SIMMONDSIA CHINENSIS (JOJOBA) SEED OIL, SQUALANE, DISODIUM EDTA, ADENOSINE, BUTYLENE GLYCOL, CERAMIDE NP, FAGUS SYLVATICA BUD EXTRACT, HYDROLYZED COLLAGEN, CHAMOMILLA RECUTITA (MATRICARIA) FLOWER EXTRACT, HIZIKIA FUSIFORME EXTRACT, LAMINARIA JAPONICA EXTRACT, ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT, CAPRYLYL GLYCOL, BENZYL ALCOHOL, 1,2-HEXANEDIOL, CAPRYLHYDROXAMIC ACID, SODIUM HYALURONATE, PHENOXYETHANOL, BENZOIC ACID, TROPOLONE, ALPHA-ISOMETHYL IONONE, BENZYL SALICYLATE, CITRONELLOL, HEXYL CINNAMAL, HYDROXYCITRONELLAL, LIMONENE, LINALOOL",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro21",
+    "brand": "Delia Cosmetics",
+    "name": "Eyebrow Expert jednoskładnikowa ekspresowa henna do brwi 4.0 brązowy",
+    "category": "makeup",
+    "size": "4 ml + 2 ml",
+    "ean": null,
+    "inci": "Aqua, Cetearyl Alcohol, Dioleyl Phosphate, Propylene Glycol, Trideceth-2 Carboxamide MEA, HC Blue No. 2, Oleth-5 Phosphate, Stearyl Alcohol, Ceteareth-20, Argania Spinosa Kernel Oil, Phenoxyethanol, Ethanolamine, Basic Blue 99, 3-Nitro-p-Hydroxyethylaminophenol, Basic Red 51, HC Yellow No. 2, HC Yellow No. 4, Basic Blue 75, Etidronic Acid, Ethylhexylglycerin, Phosphorous Acid, Acetic Acid.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro22",
+    "brand": "Eveline Cosmetics",
+    "name": "Face Grip Primer baza pod makijaż",
+    "category": "makeup",
+    "size": "30 ml",
+    "ean": "5903416092360",
+    "inci": "Aqua, Butylene Glycol, Glycerin, PEG-150 Distearate, Polysorbate 80, Sodium DNA, Centella Asiatica Callus Extracellular Vesicles, Sodium Hyaluronate, Niacinamide, Panthenol, Propanediol, PEG-40 Hydrogenated Castor Oil, 1,2-Hexanediol, Citric Acid, Disodium EDTA, Ethylhexylglycerin, Phenoxyethanol, CI 15985, CI 42090",
+    "notes": []
+  },
+  {
+    "id": "dro23",
+    "brand": "Regenerum",
+    "name": "Regeneracyjne serum do ust SPF 15",
+    "category": "body_care",
+    "size": null,
+    "ean": "5906071003528",
+    "inci": "Ricinus Communis Seed Oil, Cera Alba, Paraffin/ Cera Microcristallina, Petrolatum, Caprylic/Capric Triglyceride, Octyldodecanol, Sesamum Indicum Seed Oil/ Hippophae Rhamnoides Fruit Extract/ BHT/ Ascorbyl Palmitate, Ethylhexyl Methoxycinnamate/ BHT, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Mangifera Indica Seed Butter, Persea Gratissima Oil/ Ascorbyl Palmitate, Copernicia Cerifera Cera, Butyrospermum Parkii Butter, Panthenol/ Aqua/ Pantolactone, Polyethylene, Titanium Dioxide (nano)/ Alumina/ Stearic Acid, Tocopheryl Acetate, Retinyl Palmitate/ Arachis Hypogaea Oil/ Tocopherol, Caprylyl Glycol/ Caprylhydroxamic Acid/ Glycerin, Parfum.",
+    "inciNames": "Ricinus Communis Seed Oil, Cera Alba, Paraffin, Cera Microcristallina, Petrolatum, Caprylic/Capric Triglyceride, Octyldodecanol, Sesamum Indicum Seed Oil, Hippophae Rhamnoides Fruit Extract, BHT, Ascorbyl Palmitate, Ethylhexyl Methoxycinnamate, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Polyisobutene, Mangifera Indica Seed Butter, Persea Gratissima Oil, Copernicia Cerifera Cera, Butyrospermum Parkii Butter, Panthenol, Aqua, Pantolactone, Polyethylene, Titanium Dioxide (nano), Alumina, Stearic Acid, Tocopheryl Acetate, Retinyl Palmitate, Arachis Hypogaea Oil, Tocopherol, Caprylyl Glycol, Caprylhydroxamic Acid, Glycerin, Parfum",
+    "notes": [
+      "pojemność niewidoczna na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro24",
+    "brand": "Maybelline New York",
+    "name": "Fit Me Matte + Poreless podkład 104",
+    "category": "makeup",
+    "size": "30 ml",
+    "ean": "3600531324483",
+    "inci": "AQUA / WATER, CYCLOHEXASILOXANE, NYLON-12, ISODODECANE, ALCOHOL DENAT., PEG-10 DIMETHICONE, CETYL PEG/PPG-10/1 DIMETHICONE, PEG-20, POLYGLYCERYL-4 ISOSTEARATE, DISTEARDIMONIUM HECTORITE, PHENOXYETHANOL, MAGNESIUM SULFATE, DISODIUM STEAROYL GLUTAMATE, HDI/TRIMETHYLOL HEXYLLACTONE CROSSPOLYMER, METHYLPARABEN, SILICA SILYLATE, TOCOPHEROL, SILICA, ALUMINUM HYDROXIDE, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, [+/- MAY CONTAIN: CI 77007 / ULTRAMARINES, CI 77491, CI 77492, CI 77499 / IRON OXIDES, CI 77891 / TITANIUM DIOXIDE].",
+    "notes": []
+  },
+  {
+    "id": "dro25",
+    "brand": "Blistex",
+    "name": "MedPlus balsam do ust",
+    "category": "body_care",
+    "size": "4,25 g",
+    "ean": "5903415016039",
+    "inci": "hydrogenated coconut oil, cera alba, lanolin, ricinus communis (castor) seed oil, jojoba esters, vitis vinifera (grape) seed oil, menthol, camphor, olea europaea (olive) fruit oil, benzyl alcohol, beta-carotene, beta-caryophyllene, butyrospermum parkii (shea) butter, daucus carota sativa (carrot) root extract, eucalyptus globulus leaf oil, eucalyptus globulus oil, eugenia caryophyllus (clove) flower oil, eugenia caryophyllus oil, eugenol, glycine soja (soybean) oil, limonene, menthyl lactate, parfum, saccharin, thymol, tocopherol, vanillin, zea mays (corn) oil",
+    "notes": []
+  },
+  {
+    "id": "dro26",
+    "brand": "Neutrogena",
+    "name": "Formuła Norweska Lipcare ochronny sztyft do ust SPF 20",
+    "category": "body_care",
+    "size": "4,8 g",
+    "ean": "3574660271096",
+    "inci": "Ricinus Communis Seed Oil, Paraffin, Cera Alba, Ethylhexyl Methoxycinnamate, Isodecyl Neopentanoate, Cetyl Palmitate, Cetearyl Alcohol, Isopropyl Myristate, Butyl Methoxydibenzoylmethane, Cetyl Alcohol, Cera Microcristallina, VP/Eicosene Copolymer, Isohexadecane, Bisabolol, Propylene Glycol, Stearic Acid, Palmitic Acid, Isopropyl Palmitate, Isopropyl Laurate, Candelilla Cera, Sodium Cetearyl Sulfate, Sodium Sulfate, Citric Acid, BHT, BHA, Parfum, CI 77891.",
+    "notes": []
+  },
+  {
+    "id": "dro27",
+    "brand": "Eveline Cosmetics",
+    "name": "Nail Therapy Professional odżywka Diament Siła i Blask",
+    "category": "makeup",
+    "size": "12 ml",
+    "ean": null,
+    "inci": "Butyl Acetate, Ethyl Acetate, Nitrocellulose, Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer, Acetyl Tributyl Citrate, Isopropyl Alcohol, Stearalkonium Bentonite, Acrylates Copolymer, Adipic Acid/ Furmaric Acid/Tricyclodecane Dimenthanol Copolymer, Benzotriazolyl Dodedecyl p-Cresol, Caprylic/Capric Triglyceride, Aqua, Dimethyl Oxobenzo Dioxasilane, Phosphoric Acid, Alcohol, Pistacia Lentiscus Gum, MEK, Tris(Tetramethylhydroxypiperidinol)Citrate, Dipropylene Glycol Dibenzoate, Aluminum Hydroxide, Triethoxycaprylylsilane, Diamond Powder. May contain (+/-): CI 77891, CI 60725.",
+    "inciNames": "Butyl Acetate, Ethyl Acetate, Nitrocellulose, Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer, Acetyl Tributyl Citrate, Isopropyl Alcohol, Stearalkonium Bentonite, Acrylates Copolymer, Adipic Acid/Fumaric Acid/Tricyclodecane Dimethanol Copolymer, Benzotriazolyl Dodecyl p-Cresol, Caprylic/Capric Triglyceride, Aqua, Dimethyl Oxobenzo Dioxasilane, Phosphoric Acid, Alcohol, Pistacia Lentiscus Gum, MEK, Tris(Tetramethylhydroxypiperidinol) Citrate, Dipropylene Glycol Dibenzoate, Aluminum Hydroxide, Triethoxycaprylylsilane, Diamond Powder",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "literówki producenta („Furmaric”, „Dimenthanol”, „Dodedecyl”) przepisane tak jak na opakowaniu"
+    ]
+  },
+  {
+    "id": "dro28",
+    "brand": "Carmex",
+    "name": "Vanilla nawilżający balsam do ust SPF 15",
+    "category": "body_care",
+    "size": "4,25 g",
+    "ean": "0083078003814",
+    "inci": "Petrolatum, Lanolin, Cera Alba, Cetyl Esters, Theobroma Cacao Seed Butter, Euphorbia Cerifera Cera, Ethylhexyl Methoxycinnamate, Benzophenone-3, Limnanthes Alba Seed Oil, Aroma, Caprylic/Capric Triglyceride, Isopropyl Myristate, PPG-3 Benzyl Ether Myristate, BHT, Camphor, Menthol, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Salicylic Acid, Stevia Rebaudiana Extract, Tocopherol, Vanillin.",
+    "notes": []
+  },
+  {
+    "id": "dro29",
+    "brand": "Eveline Cosmetics",
+    "name": "Megasize Lashes Ultra Volume tusz do rzęs",
+    "category": "makeup",
+    "size": "10 ml",
+    "ean": "5907609389190",
+    "inci": "Aqua, Synthetic Beeswax, Paraffin, CI 77499, Acacia Senegal Gum, Stearic Acid, Triethanolamine, Palmitic Acid, Butylene Glycol, Copernicia Cerifera Cera, Glyceryl Stearate, Polybutene, VP/Eicosene Copolymer, Oryza Sativa Bran Wax, Hydrogenated Rice Bran Wax, Hydroxyethylcellulose, Myristic Acid, Arachidic Acid, Behenic Acid, Oleic Acid, Phenoxyethanol, Methylparaben, Propylparaben.",
+    "notes": []
+  },
+  {
+    "id": "dro30",
+    "brand": "Long 4 Lashes",
+    "name": "Nutri Care Lash Treatment kuracja regenerująca rzęsy",
+    "category": "makeup",
+    "size": null,
+    "ean": null,
+    "inci": "Aqua, Pentylene Glycol, Glycerin, Pentaerythrityl Tetraisostearate, Biotin, Sodium Hyaluronate, Myristoyl Hexapeptide-16, Oryza Sativa Bran Oil, Myristoyl Pentapeptide-17, Panthenol, Prunus Amygdalus Dulcis Oil, Urea, Allantoin, Sodium Hydroxide, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, 1,2-Hexanediol, Decylene Glycol, Disodium Phosphate, Citric Acid, Caprylyl Glycol, Sodium Benzoate, Phenoxyethanol, Benzoic Acid.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro31",
+    "brand": "Eveline Cosmetics",
+    "name": "Extension Volume 4D XXL tusz do rzęs",
+    "category": "makeup",
+    "size": "10 ml",
+    "ean": "5903416066033",
+    "inci": "Aqua, Synthetic Beeswax, Paraffin, CI 77499, Acacia Senegal Gum, Stearic Acid, Triethanolamine, Palmitic Acid, Butylene Glycol, Copernicia Cerifera Cera, Glyceryl Stearate, Polybutene, VP/Eicosene Copolymer, Oryza Sativa Bran Wax, Hydrogenated Rice Bran Wax, Hydroxyethylcellulose, Myristic Acid, Arachidic Acid, Behenic Acid, Oleic Acid, Phenoxyethanol, Methylparaben, Propylparaben.",
+    "notes": []
+  },
+  {
+    "id": "dro32",
+    "brand": "Eveline Cosmetics",
+    "name": "Coffee & Cream Collection żelowy lakier do paznokci (brązowy)",
+    "category": "makeup",
+    "size": null,
+    "ean": null,
+    "inci": "Butyl Acetate, Ethyl Acetate, Nitrocellulose, Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer, Acetyl Tributyl Citrate, Isopropyl Alcohol, Acrylates Copolymer, Stearalkonium Bentonite, N-Butyl Alcohol, Styrene/Acrylates Copolymer, Benzophenone-1, Silica, Trimethylpentanediyl Dibenzoate, Polyvinyl Butyral, Phoenix Dactylifera Fruit Extract, Cinnamomum Zeylanicum Bark Extract, Acer Saccharum Sap Extract, Glycerin, Dipropylene Glycol Dibenzoate, Quartz, Aluminum Hydroxide, Triethoxycaprylylsilane, Synthetic Fluorphlogopite, Methicone, Alumina, Mica, Tin Oxide, Calcium Aluminum Borosilicate, Calcium Sodium Borosilicate, Stearoyl Glutamic Acid, Polyhydroxystearic Acid, Aqua, Citric Acid, Sodium Benzoate, Potassium Sorbate, Parfum, Terpineol, Tetramethyl Acetyloctahydronaphthalenes, Vanillin +/- CI 77891, CI 77742, CI 77510, CI 77499, CI 77491, CI 73360, CI 42090, CI 19140, CI 15880.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach",
+      "numer odcienia niewidoczny"
+    ]
+  },
+  {
+    "id": "dro33",
+    "brand": "Eveline Cosmetics",
+    "name": "Nail Therapy Professional Stop! krem-żel do usuwania skórek",
+    "category": "body_care",
+    "size": "12 ml",
+    "ean": null,
+    "inci": "Aqua (Water), Glycerin, Potassium Hydroxide, Carbomer, Potassium Sorbate, Persea Gratissima Oil, CI 77891.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro34",
+    "brand": "Essence",
+    "name": "Silky Blur Hydrating Longwear Concealer",
+    "category": "makeup",
+    "size": "10 ml",
+    "ean": null,
+    "inci": "AQUA (WATER), ISODODECANE, GLYCERIN, TRIETHYLHEXANOIN, ISONONYL ISONONANOATE, POLYGLYCERYL-4 DIISOSTEARATE/POLYHYDROXYSTEARATE/SEBACATE, SILICA, MAGNESIUM SULFATE, DIISOSTEAROYL POLYGLYCERYL-3 DIMER DILINOLEATE, HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, SODIUM HYALURONATE, TOCOPHEROL, DISTEARDIMONIUM HECTORITE, SQUALANE, CETYL ALCOHOL, GLYCERYL BEHENATE, SHOREA ROBUSTA RESIN, ETHYLHEXYLGLYCERIN, PROPYLENE CARBONATE, HYDROGENATED LECITHIN, PHENOXYETHANOL, ALUMINUM HYDROXIDE, CI 77491 (IRON OXIDES), CI 77492 (IRON OXIDES), CI 77499 (IRON OXIDES), CI 77891 (TITANIUM DIOXIDE).",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "numer odcienia niewidoczny"
+    ]
+  },
+  {
+    "id": "dro35",
+    "brand": "Semilac",
+    "name": "Nail Power Therapy 5w1 Recovery Nude odżywka do paznokci",
+    "category": "makeup",
+    "size": "7 ml",
+    "ean": null,
+    "inci": "Butyl Acetate, Ethyl Acetate, Nitrocellulose, Acetyl Tributyl Citrate, Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer, Isopropyl Alcohol, Stearalkonium Bentonite, Acrylates Copolymer, n-Butyl Alcohol, Aluminum Hydroxide, Phosphoric Acid, Caprylic/Capric Triglyceride, Diethylhexyl Sodium Sulfosuccinate, Aqua, Alcohol Denat., Etocrylene, Glycolic Acid, Hexanal, Hoya Lacunosa Flower Extract, Dimethyl Oxobenzo Dioxasilane, Sorbic Acid, Tocopherol, Tocopheryl Acetate, CI 77491, CI 77891, CI 77499.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro36",
+    "brand": "Eveline Cosmetics",
+    "name": "Satin Matt podkład 4w1 103 Natural",
+    "category": "makeup",
+    "size": "30 ml",
+    "ean": "5901761997637",
+    "inci": "Aqua (Water), Cyclopentasiloxane, Cyclohexasiloxane, Polymethyl Methacrylate, Cetyl PEG/PPG-10/1 Dimethicone, Dicaprylyl Carbonate, Glycerin, Polyglyceryl-4 Isostearate, Cera Alba, Methyl Methacrylate Crosspolymer, Magnesium Sulfate, Sodium Chloride, Snail Secretion Filtrate, Maris Aqua, Sodium Hyaluronate, Hydrolyzed Algin, Sucrose, Tocopherol, Triethoxycaprylylsilane, Aluminum Hydroxide, Phenethyl Alcohol, Phenoxyethanol, DMDM Hydantoin, Ethylhexylglycerin, Alumina, Magnesium Oxide, Parfum (Fragrance), Alpha-Isomethyl Ionone, Benzyl Salicylate, Citronellol, Hexyl Cinnamal, Linalool. May Contain (+/-): CI 77891 (Titanium Dioxide), CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77499 (Iron Oxides).",
+    "notes": [
+      "EAN odczytany z cyfr pod kodem (kod na krzywiźnie tubki), suma kontrolna poprawna"
+    ]
+  },
+  {
+    "id": "dro37",
+    "brand": "Eveline Cosmetics",
+    "name": "Magical Perfection korektor pod oczy 02 A Light Vanilla",
+    "category": "makeup",
+    "size": null,
+    "ean": "5903416033868",
+    "inci": "Aqua (Water), Hydrogenated Polyisobutene, PEG-10 Dimethicone, Phenyl Trimethicone, Glycerin, Trisiloxane, Tripelargonin, Dimethicone, Talc, Sodium Chloride, Mica, Nylon-12, Phenoxyethanol, PEG/PPG-18/18 Dimethicone, Potassium Cetyl Phosphate, Camellia Sinensis Leaf Water, Propylene Glycol, Disteardimonium Hectorite, Trimethoxycaprylylsilane, DMDM Hydantoin, Parfum, Triethyl Citrate, Ethylhexylglycerin, Pentylene Glycol, Citric Acid, Fructose, Sodium Hydroxide, Urea, Triethoxycaprylylsilane, Disodium EDTA, Maltose, Sodium Lactate, Sodium PCA, Trehalose, Euphrasia Officinalis Extract, Cucumis Sativus Fruit Extract, Sodium Benzoate, Sodium Salicylate, Tocopheryl Acetate, Allantoin, Sodium Hyaluronate, Glucose, Amyl Cinnamal, Hexyl Cinnamal, Limonene, Linalool. May contain (+/-): CI 77891, CI 77491, CI 77492, CI 77499.",
+    "notes": [
+      "pojemność niewidoczna na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro38",
+    "brand": "MAC",
+    "name": "Macximal Matte Lipstick Mehr",
+    "category": "makeup",
+    "size": "3,5 g",
+    "ean": null,
+    "inci": "OCTYLDODECANOL, NEOPENTYL GLYCOL DIHEPTANOATE, SYNTHETIC WAX, PENTAERYTHRITYL TETRAISOSTEARATE, TRIMETHYLPENTANEDIOL/ADIPIC ACID/GLYCERIN CROSSPOLYMER, SILICA, MICROCRYSTALLINE WAX\\CERA MICROCRISTALLINA\\CIRE MICROCRISTALLINE, EUPHORBIA CERIFERA (CANDELILLA) WAX\\CANDELILLA CERA\\CIRE DE CANDELILLA, BUTYROSPERMUM PARKII (SHEA) BUTTER, COCOS NUCIFERA (COCONUT) OIL, KAOLIN, BIS-DIGLYCERYL POLYACYLADIPATE-2, COPERNICIA CERIFERA (CARNAUBA) WAX\\COPERNICIA CERIFERA CERA\\CIRE DE CARNAUBA, BORON NITRIDE, THEOBROMA CACAO (COCOA) SEED BUTTER, POLYGLYCERYL-3 DIISOSTEARATE, METHICONE, DISTEARDIMONIUM HECTORITE, PROPYLENE CARBONATE, LECITHIN, VANILLIN, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, [+/- MICA, TITANIUM DIOXIDE (CI 77891), IRON OXIDES (CI 77491), IRON OXIDES (CI 77492), IRON OXIDES (CI 77499), RED 6 (CI 15850), RED 7 (CI 15850), RED 28 (CI 45410), RED 30 (CI 73360), RED 33 (CI 17200), YELLOW 5 (CI 19140), BLUE 1 LAKE (CI 42090), RED 6 LAKE (CI 15850), RED 7 LAKE (CI 15850), RED 28 LAKE (CI 45410), RED 30 LAKE (CI 73360), RED 33 LAKE (CI 17200), YELLOW 5 LAKE (CI 19140), YELLOW 6 LAKE (CI 15985)]",
+    "inciNames": "OCTYLDODECANOL, NEOPENTYL GLYCOL DIHEPTANOATE, SYNTHETIC WAX, PENTAERYTHRITYL TETRAISOSTEARATE, TRIMETHYLPENTANEDIOL/ADIPIC ACID/GLYCERIN CROSSPOLYMER, SILICA, CERA MICROCRISTALLINA, CANDELILLA CERA, BUTYROSPERMUM PARKII (SHEA) BUTTER, COCOS NUCIFERA (COCONUT) OIL, KAOLIN, BIS-DIGLYCERYL POLYACYLADIPATE-2, COPERNICIA CERIFERA CERA, BORON NITRIDE, THEOBROMA CACAO (COCOA) SEED BUTTER, POLYGLYCERYL-3 DIISOSTEARATE, METHICONE, DISTEARDIMONIUM HECTORITE, PROPYLENE CARBONATE, LECITHIN, VANILLIN, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro39",
+    "brand": "Eveline Cosmetics",
+    "name": "Nail Therapy Professional 6w1 Care & Colour odżywka Dusty Pink",
+    "category": "makeup",
+    "size": "5 ml",
+    "ean": null,
+    "inci": "Butyl Acetate, Ethyl Acetate, Nitrocellulose, Adipic Acid/Neopentyl Glycol/Trimellitic Anhydride Copolymer, Acetyl Tributyl Citrate, Isopropyl Alcohol, Acrylates Copolymer, Stearalkonium Bentonite, N-Butyl Alcohol, Styrene/Acrylates Copolymer, Benzophenone-1, Silica, Trimethylpentanediyl Dibenzoate, Polyvinyl Butyral, Isopropyl Myristate, Glycine Soja Oil, Carthamus Tinctorius Seed Oil, Linoleic Acid, Tocopheryl Acetate, Retinyl Palmitate, PEG-8, Tocopherol, Ascorbyl Palmitate, Ascorbic Acid, Citric Acid, Calcium Pantothenate, Calcium Aluminum Borosilicate, Tin Oxide, Dipropylene Glycol Dibenzoate, Methicone, Talc, Mica, Isophorone Diamine/Isophthalic Acid/Tromethamine Copolymer +/-: CI 77891, CI 19140, CI 45350, CI 45410, CI 15850, CI 77499, CI 77491, CI 77510, CI 15880.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach"
+    ]
+  },
+  {
+    "id": "dro40",
+    "brand": "Soraya",
+    "name": "Probio Make-up prebiotyczna nawilżająca baza pod makijaż",
+    "category": "makeup",
+    "size": "45 ml",
+    "ean": "5901045093970",
+    "inci": "Aqua (Water), Glycerin, Trehalose, Triethylhexanoin, Hydrogenated Ethylhexyl Olivate, Inulin, Alpha-Glucan Oligosaccharide, Hydrogenated Olive Oil Unsaponifiables, Sodium Hyaluronate, Caprylyl Glycol, Succinoglycan, Mica, Sodium Phytate, Citric Acid, Phenoxyethanol, Ethylhexylglycerin, Parfum (Fragrance), CI 77891.",
+    "notes": []
+  },
+  {
+    "id": "dro41",
+    "brand": "Pusheen",
+    "name": "Balsam do ust owoce leśne",
+    "category": "body_care",
+    "size": "3,8 g",
+    "ean": "5906874077030",
+    "inci": "Bis-Diglyceryl Polyacyladipate-2, Cera Alba, Pentaerythrityl Tetraisostearate, Ricinus Communis Seed Oil, Prunus Amygdalus Dulcis Oil, Isostearyl Isostearate, Octyldodecanol, Myristyl Lactate, Aroma, Olus Oil, Tocopherol, Lecithin, Ascorbyl Palmitate, Glyceryl Stearate, Glyceryl Oleate, Citric Acid, CI 15850, CI 77891, CI 42090",
+    "notes": []
+  },
+  {
+    "id": "dro42",
+    "brand": "Eveline Cosmetics",
+    "name": "Big Volume Explosion tusz do rzęs",
+    "category": "makeup",
+    "size": "12 ml",
+    "ean": "5901761904413",
+    "inci": "Aqua, Synthetic Beeswax, Paraffin, CI 77499, Acacia Senegal Gum, Stearic Acid, Triethanolamine, Palmitic Acid, Butylene Glycol, Copernicia Cerifera Cera, Glyceryl Stearate, Polybutene, VP/Eicosene Copolymer, Oryza Sativa Bran Wax, Hydrogenated Rice Bran Wax, Hydroxyethylcellulose, Myristic Acid, Arachidic Acid, Behenic Acid, Oleic Acid, Phenoxyethanol, Methylparaben, Propylparaben.",
+    "notes": []
+  },
+  {
+    "id": "dro43",
+    "brand": "L'Oréal Paris",
+    "name": "Age Perfect Le Duo serum przeciwko oznakom starzenia",
+    "category": "serum",
+    "size": null,
+    "ean": null,
+    "inci": "AQUA / WATER • GLYCERIN • ALCOHOL DENAT. • DIMETHICONE • BUTYLENE GLYCOL • DIPROPYLENE GLYCOL • SILICA • CI 77891 / TITANIUM DIOXIDE • NIACINAMIDE • CAPRYLIC/CAPRIC TRIGLYCERIDE • ASCORBYL GLUCOSIDE • PANTHENOL • TOCOPHEROL • ARGANIA SPINOSA KERNEL OIL • ADENOSINE • ALANINE • AMMONIUM POLYACRYLOYLDIMETHYL TAURATE • ARGININE • ASPARTIC ACID • CALCIUM PCA • CAPRYLOYL SALICYLIC ACID • CAPRYLYL GLYCOL • CARBOMER • CITRIC ACID • COPPER GLUCONATE • GLUCOSE • GLYCINE • GLYCINE SOJA OIL / SOYBEAN OIL • HISTIDINE • ISOLEUCINE • MAGNESIUM ASPARTATE • MICA • NEOHESPERIDIN DIHYDROCHALCONE • PALMITOYL TETRAPEPTIDE-7 • PALMITOYL TRIPEPTIDE-1 • PCA • PHENYLALANINE • POLOXAMER 338 • POLYSORBATE 20 • PROLINE • SACCHAROMYCES CEREVISIAE EXTRACT • SERINE • SODIUM HYALURONATE • SODIUM HYDROXIDE • SODIUM LACTATE • SODIUM PCA • THREONINE • TIN OXIDE • TRISODIUM ETHYLENEDIAMINE DISUCCINATE • VALINE • ZINC GLUCONATE • 1,2-HEXANEDIOL • METHYLSILANOL/SILICATE CROSSPOLYMER • CARVONE • CITRUS LIMON PEEL OIL • LIMONENE • LINALOOL • LINALYL ACETATE • CARAMEL • PHENOXYETHANOL • PARFUM / FRAGRANCE.",
+    "notes": [
+      "kod kreskowy niewidoczny na zdjęciach",
+      "pojemność niewidoczna na zdjęciach"
+    ]
+  }
+]

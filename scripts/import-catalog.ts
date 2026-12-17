@@ -5,9 +5,9 @@
  *
  * Sources: data/final_db.sql (Sa.Sha: products, brands, prices, key ingredients, effects) and
  * data/inci_full.json (full ingredient lists), data/barcodes.json (EANs) and data/hebe_urls.txt
- * ("Kup w Hebe" links, "N) url" in Sa.Sha's order).
- * Writes data/import-report.md and
- * refreshes data/inci_missing.md.
+ * ("Kup w Hebe" links, "N) url" in Sa.Sha's order), data/team-products.json (products the team
+ * read from packages).
+ * Writes data/import-report.md and data/team-products-report.md, refreshes data/inci_missing.md.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -17,6 +17,8 @@ import { buildCatalog, type BarcodeEntry, type FullInciEntry } from './catalog/b
 import { readSashaDb } from './catalog/sasha';
 import { parseShopUrls } from './catalog/shop-urls';
 import { renderMissing, renderReport } from './catalog/report';
+import { writeTeamProducts, type TeamProduct } from './catalog/team';
+import { saveTeamReport } from './catalog/team-photos';
 import { writeCatalog } from './catalog/write';
 
 const root = resolve(__dirname, '..');
@@ -51,6 +53,16 @@ async function main(): Promise<void> {
     const counts = await writeCatalog(prisma, catalog);
     writeFileSync(data('import-report.md'), renderReport(catalog, counts));
     writeFileSync(data('inci_missing.md'), renderMissing(catalog));
+    const team = await writeTeamProducts(
+      prisma,
+      JSON.parse(readFileSync(data('team-products.json'), 'utf8')) as TeamProduct[],
+    );
+    await saveTeamReport(prisma, root, team);
+    console.log(
+      `Team products: ${team.filter((t) => t.productId !== null).length} imported, ` +
+        `${team.filter((t) => t.duplicateOf).length} duplicates skipped. ` +
+        `Report: data/team-products-report.md`,
+    );
     console.log(
       `Imported ${counts.products} products, ${counts.ingredients} ingredients, ` +
         `${counts.effects} effects. ${catalog.products.filter((p) => !p.inciComplete).length} ` +

@@ -7,9 +7,11 @@ import {
   CaretLeftIcon,
   ShareIcon,
 } from 'phosphor-react-native';
+import { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Linking,
   Pressable,
   ScrollView,
@@ -30,6 +32,7 @@ import { useProductSummary } from '@/features/ai/api';
 import { useMe } from '@/features/auth/useMe';
 import { slotFor, useRoutines, useSetSlot, useToggleShelf } from '@/features/routine/api';
 import { shelfCopy, stepCopy, timeCopy } from '@/features/routine/copy';
+import { imageUri } from '@/lib/config';
 import { useTheme } from '@/theme';
 import { ProductError, useProduct, type ProductDetail } from './api';
 import { categoryCopy, priceLevel, profileLine } from './copy';
@@ -207,6 +210,8 @@ export function ProductScreen() {
             ) : null}
           </View>
 
+          {p.labelImageUrl ? <LabelPhoto url={p.labelImageUrl} /> : null}
+
           {p.source === 'user' ? (
             <Text variant="caption">
               Dodany przez Ciebie. Widzisz go tylko Ty, dopóki nie sprawdzimy danych.
@@ -241,6 +246,35 @@ export function ProductScreen() {
         </View>
       </ScrollView>
       {bar}
+    </View>
+  );
+}
+
+/** Our own photo of the ingredient list on the package, to compare with the list above. */
+function LabelPhoto({ url }: { url: string }) {
+  const { colors, spacing, radius } = useTheme();
+  const [failed, setFailed] = useState(false);
+  const uri = imageUri(url);
+  if (!uri || failed) return null;
+  return (
+    <View style={{ gap: spacing.lg }}>
+      <Text variant="section">Zdjęcie składu</Text>
+      <View
+        style={{
+          backgroundColor: colors.photoCard,
+          borderRadius: radius.card,
+          padding: spacing.md,
+        }}
+      >
+        <Image
+          source={{ uri }}
+          style={styles.labelPhoto}
+          resizeMode="contain"
+          onError={() => setFailed(true)}
+          accessibilityLabel="Zdjęcie składu na opakowaniu"
+          accessibilityIgnoresInvertColors
+        />
+      </View>
     </View>
   );
 }
@@ -444,6 +478,7 @@ const styles = StyleSheet.create({
   image: { height: 300, alignItems: 'center', justifyContent: 'center' },
   // CC BY-SA credit, bottom-right over the grey photo area
   imageCredit: { position: 'absolute', right: 12, bottom: 8 },
+  labelPhoto: { width: '100%', height: 420 },
   noMatch: { borderRadius: 24, gap: 4 },
   note: { borderRadius: 20 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

@@ -64,11 +64,13 @@ describe('Polish names and own product photos (e2e)', () => {
         barcode: '5901234123457',
         imageUrl: 'https://images.openbeautyfacts.org/x.jpg',
         ownImage: '5901234123457.jpg',
+        ownLabelImage: '5901234123457-sklad.jpg',
       },
     });
     const detail = await http().get(`/v1/products/${product.id}`).expect(200);
     expect(detail.body.imageUrl).toBe('/v1/product-images/5901234123457.jpg');
     expect(detail.body.imageCredit).toBeNull(); // our own photo needs no credit
+    expect(detail.body.labelImageUrl).toBe('/v1/product-images/5901234123457-sklad.jpg');
 
     const img = await http().get('/v1/product-images/5901234123457.jpg').expect(200);
     expect(img.headers['content-type']).toBe('image/jpeg');
@@ -84,6 +86,9 @@ describe('Polish names and own product photos (e2e)', () => {
     expect(imported.body.imageUrl).toBe('https://images.openbeautyfacts.org/x.jpg');
     expect(imported.body.imageCredit).toBe('Open Beauty Facts'); // CC BY-SA
     expect(imported.body.shopUrl).toBeNull();
+    const plain = await prisma.product.create({ data: { name: 'Tonik', category: 'toner' } });
+    const none = await http().get(`/v1/products/${plain.id}`).expect(200);
+    expect(none.body.labelImageUrl).toBeNull();
   });
 
   it('ingredient rows and the ingredient card carry the Polish name', async () => {
