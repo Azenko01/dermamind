@@ -4,21 +4,22 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { MatchPill } from '@/components/ui/MatchPill';
 import { Text } from '@/components/ui/Text';
 import type { ProductItem } from '@/features/catalog/api';
-import { categoryCopy, priceLevel } from '@/features/catalog/copy';
+import { priceLevel } from '@/features/catalog/copy';
 import { imageUri } from '@/lib/config';
 import { useTheme } from '@/theme';
+import { ProductPlaceholder } from './ProductPlaceholder';
 
 const open = (id: number) => router.push({ pathname: '/product/[id]', params: { id: String(id) } });
 
 /**
- * Product photo (Open Beauty Facts products have one) on the grey surface; without a photo, or if
- * it fails to load, the category pictogram.
+ * Product photo (ours or from Open Beauty Facts) on the grey surface; without a photo, or if it
+ * fails to load, the placeholder with the brand and the name.
  */
 export function ProductImage({
   item,
   size,
 }: {
-  item: Pick<ProductItem, 'category'> & { imageUrl?: string | null };
+  item: Pick<ProductItem, 'category' | 'brand' | 'name'> & { imageUrl?: string | null };
   size: number;
 }) {
   const { colors } = useTheme();
@@ -39,6 +40,7 @@ export function ProductImage({
         }}
       >
         <Image
+          testID="product-photo"
           source={{ uri }}
           style={{ width: box, height: box }}
           resizeMode="contain"
@@ -48,8 +50,7 @@ export function ProductImage({
       </View>
     );
   }
-  const Icon = categoryCopy[item.category].icon;
-  return <Icon size={size} color={colors.textSecondary} weight="light" />;
+  return <ProductPlaceholder item={item} box={size * 1.9} />;
 }
 
 /** Carousel card (mockup 06): photo on surface, match pill top-left, brand + name below. */

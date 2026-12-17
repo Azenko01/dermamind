@@ -3,6 +3,8 @@
  * like Sa.Sha's catalogue, but their ingredient lists are matched against the whole dictionary in
  * the database (OBF taxonomy, CosIng), and names we don't know stay unknown — never guessed.
  */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { aliasKey, isValidEan, normalizeEan, type ObfCategory } from '@dermamind/scoring';
 import {
   brandId,
@@ -11,6 +13,8 @@ import {
   writeIngredients,
 } from '../../apps/api/src/catalog/product-writer';
 import type { PrismaClient } from '../../apps/api/src/generated/prisma/client';
+import { photoStatus, type PhotoStatus } from './photo-status';
+import { renderTeamReport } from './team-report';
 
 export interface TeamProduct {
   /** photo pair it was read from ("dro12"), also the key of the idempotent import */
@@ -21,7 +25,7 @@ export interface TeamProduct {
   /** as printed: "50 ml", "4,25 g", "4 ml + 7 ml"; null = not visible */
   size: string | null;
   ean: string | null;
-  /** exactly as printed; null = unreadable */
+  /** exactly as printed; null = unreadable or no photo of the list */
   inci: string | null;
   /**
    * Names for matching, only when the print can't be used as it is: raw-material blends
@@ -29,19 +33,18 @@ export interface TeamProduct {
    * Also undoes the producer's typos ("Furmaric").
    */
   inciNames?: string;
-  /** false = the front photo shows a different product */
-  frontPhoto?: boolean;
   notes: string[];
 }
 
 export interface TeamResult {
   product: TeamProduct;
-  /** null = skipped as a duplicate */
-  productId: number | null;
+  /** set = skipped */
   duplicateOf: string | null;
   known: number;
-  fuzzy: number;
   unknown: string[];
+  photo: PhotoStatus;
+  /** the product's Open Beauty Facts page when the photo is from there */
+  photoPage: string | null;
 }
 
 export const TEAM_PREFIX = 'team:';
@@ -72,51 +75,57 @@ export function teamProblems(products: readonly TeamProduct[]): string[] {
 
 export const brandNameKey = (brand: string, name: string) => aliasKey(`${brand} ${name}`);
 
-export async function writeTeamProducts(
+export function readTeamFile(root: string): TeamProduct[] {
+  return JSON.parse(
+    readFileSync(resolve(root, 'data/team-products.json'), 'utf8'),
+  ) as TeamProduct[];
+}
+
+/** id → the catalogue product it repeats (same EAN, or same brand and name). */
+async function findDuplicates(
   prisma: PrismaClient,
   products: readonly TeamProduct[],
-): Promise<TeamResult[]> {
-  const problems = teamProblems(products);
-  if (problems.length) throw new Error(`team-products.json:\n${problems.join('\n')}`);
-
-  const dict = await loadInciDictionary(prisma);
+): Promise<Map<string, string>> {
   const existing = await prisma.product.findMany({
     where: {
       source: { not: 'user' },
       OR: [{ sourceUrl: null }, { sourceUrl: { not: { startsWith: TEAM_PREFIX } } }],
     },
-    select: { id: true, name: true, barcode: true, brand: { select: { name: true } } },
+    select: { name: true, barcode: true, brand: { select: { name: true } } },
   });
-  const label = (e: (typeof existing)[number]) => `${e.brand?.name ?? ''} ${e.name} (id ${e.id})`;
+  const label = (e: (typeof existing)[number]) => `${e.brand?.name ?? ''} ${e.name}`.trim();
   const byEan = new Map(existing.flatMap((e) => (e.barcode ? [[e.barcode, label(e)]] : [])));
   const byName = new Map(
     existing.map((e) => [brandNameKey(e.brand?.name ?? '', e.name), label(e)]),
   );
+  return new Map(
+    products.flatMap((p) => {
+      const hit =
+        (p.ean && byEan.get(normalizeEan(p.ean))) || byName.get(brandNameKey(p.brand, p.name));
+      return hit ? [[p.id, hit] as const] : [];
+    }),
+  );
+}
 
-  return prisma.$transaction(
+export async function writeTeamProducts(
+  prisma: PrismaClient,
+  products: readonly TeamProduct[],
+): Promise<{ imported: number; duplicates: number }> {
+  const problems = teamProblems(products);
+  if (problems.length) throw new Error(`team-products.json:\n${problems.join('\n')}`);
+
+  const dict = await loadInciDictionary(prisma);
+  const duplicates = await findDuplicates(prisma, products);
+  const wanted = products.filter((p) => !duplicates.has(p.id));
+  await prisma.$transaction(
     async (tx) => {
       // free the codes first, so moving an EAN between products doesn't hit the unique index
       await tx.product.updateMany({
         where: { sourceUrl: { startsWith: TEAM_PREFIX } },
         data: { barcode: null },
       });
-      const results: TeamResult[] = [];
-      for (const p of products) {
+      for (const p of wanted) {
         const linked = linkInci(p.inciNames ?? p.inci, dict);
-        const result = {
-          product: p,
-          known: linked.ingredients.length,
-          fuzzy: linked.ingredients.filter((i) => i.match === 'fuzzy').length,
-          unknown: linked.unknown,
-        };
-        const duplicateOf =
-          (p.ean && byEan.get(normalizeEan(p.ean))) ||
-          byName.get(brandNameKey(p.brand, p.name)) ||
-          null;
-        if (duplicateOf) {
-          results.push({ ...result, productId: null, duplicateOf });
-          continue;
-        }
         const data = {
           name: p.name,
           brandId: await brandId(tx, p.brand),
@@ -137,10 +146,46 @@ export async function writeTeamProducts(
           update: data,
         });
         await writeIngredients(tx, row.id, linked);
-        results.push({ ...result, productId: row.id, duplicateOf: null });
       }
-      return results;
     },
     { timeout: 120_000 },
   );
+  return { imported: wanted.length, duplicates: duplicates.size };
+}
+
+/** Writes data/team-products-report.md from what is in the database now. */
+export async function saveTeamReport(
+  prisma: PrismaClient,
+  root: string,
+  products: readonly TeamProduct[],
+): Promise<void> {
+  const rows = new Map(
+    (
+      await prisma.product.findMany({
+        where: { sourceUrl: { startsWith: TEAM_PREFIX } },
+        select: {
+          sourceUrl: true,
+          inciUnknown: true,
+          ownImage: true,
+          obfImage: true,
+          imageUrl: true,
+          photoSourceUrl: true,
+          _count: { select: { ingredients: true } },
+        },
+      })
+    ).map((r) => [r.sourceUrl!.slice(TEAM_PREFIX.length), r]),
+  );
+  const duplicates = await findDuplicates(prisma, products);
+  const results = products.map((product): TeamResult => {
+    const row = rows.get(product.id);
+    return {
+      product,
+      duplicateOf: duplicates.get(product.id) ?? null,
+      known: row?._count.ingredients ?? 0,
+      unknown: row?.inciUnknown ?? [],
+      photo: row ? photoStatus(row) : 'placeholder',
+      photoPage: row?.photoSourceUrl ?? null,
+    };
+  });
+  writeFileSync(resolve(root, 'data/team-products-report.md'), renderTeamReport(results));
 }

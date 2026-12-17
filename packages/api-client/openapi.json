@@ -2284,6 +2284,28 @@
           "excludedBy"
         ]
       },
+      "PhotoCreditDto": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "example": "Open Beauty Facts"
+          },
+          "license": {
+            "type": "string",
+            "example": "CC BY-SA"
+          },
+          "url": {
+            "type": "string",
+            "description": "The product's page at the source"
+          }
+        },
+        "required": [
+          "source",
+          "license",
+          "url"
+        ]
+      },
       "ProductFlagsDto": {
         "type": "object",
         "properties": {
@@ -2504,9 +2526,14 @@
             "description": "curated = our catalogue, obf = Open Beauty Facts (show \"Dane: Open Beauty Facts (ODbL)\"), user = added by this user"
           },
           "imageCredit": {
-            "type": "string",
             "nullable": true,
-            "description": "Who took the photo, shown under it as \"Zdjęcie: …\" (Open Beauty Facts, CC BY-SA)"
+            "description": "Credit line under an imported photo; null for our own photo or no photo",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhotoCreditDto"
+              }
+            ]
           },
           "labelImageUrl": {
             "type": "string",

@@ -963,6 +963,9 @@ rozpoznanych (krok 5 w `data/obf-import-report.md`).
   `own_image` ma pierwszeństwo przed `image_url`, a importy OBF go nie dotykają. Katalog na
   serwerze: `PRODUCT_IMAGES_DIR` (domyślnie `data/images` w repozytorium).
 - **Nie pobieramy zdjęć ze sklepów** (prawa autorskie i regulaminy — jak w D-57).
+- **Zmiana (17.12.2026):** obok własnych zdjęć dopuszczamy zdjęcia z Open Beauty Facts (CC BY-SA) z
+  podpisem i linkiem — D-84. Produkt bez EAN ma plik nazwany marką i nazwą, a nie `id-<id>`, bo id
+  jest inne w każdej bazie.
 - **Alternatywy:** Supabase Storage / S3 (konto i koszt, a na MVP wystarczy kilkadziesiąt zdjęć
   w repozytorium), zdjęcia w bazie (duże wiersze, brak cache HTTP).
 
@@ -1027,11 +1030,38 @@ rozpoznanych (krok 5 w `data/obf-import-report.md`).
   preparat do skórek — `body_care`, więc nie trafiają do planu pielęgnacji twarzy.
 - **Zdjęcie składu:** druga kolumna `products.own_label_image`, plik z dopiskiem `-sklad`, sekcja
   „Zdjęcie składu” na ekranie produktu. Użytkownik może sam porównać listę z opakowaniem.
-- **Prawa do zdjęć:** obowiązuje D-80 — tylko zdjęcia zrobione przez zespół, bez podpisu. Według
-  zespołu te zdjęcia są własne, ale metadane części plików wskazują na gotowe packshoty (eksport z
-  Photoshopa i InDesigna, lata 2015–2026). Do wyjaśnienia pochodzenia zdjęcia są podłączone tylko
-  lokalnie i nie ma ich w publicznym repozytorium.
+- **Zdjęć z tej partii nie używamy.** Według zespołu są własne, ale metadane części plików wskazują
+  na gotowe packshoty (eksport z Photoshopa i InDesigna, lata 2015–2026). Dopóki nie potwierdzimy
+  pochodzenia, 85 plików zostaje tylko lokalnie: są w `data/images/.gitignore`, a
+  `attach-images` pomija je po sumie SHA-256 (`unconfirmed.sha256`). Suma, a nie nazwa — żeby
+  prawdziwe zdjęcie pod tą samą nazwą od razu działało.
+- **Placeholder:** produkt bez zdjęcia ma neutralny rysunek opakowania (butelka, tubka, słoik,
+  puderniczka — według nazwy i kategorii) z marką i nazwą, ten sam na listach, w rutynie i na ekranie
+  produktu. Sekcja „Zdjęcie składu” pojawia się tylko wtedy, gdy zdjęcie jest. Czego brakuje i jak
+  nazwać plik: `data/images/PHOTO-SLOTS.md`.
+- **Pomylona para dro6:** to dwa produkty. AA Aloes Pink ma dane z tyłu opakowania, Geek & Gorgeous
+  A-Game 5 — tylko z przodu, więc jego skład jest pusty i oznaczony. Produkt bez składu nie dostaje
+  wyniku dopasowania i nie trafia do proponowanej rutyny.
 - **Przy okazji:** „BHA” w składzie to przeciwutleniacz butylated hydroxyanisole, a słownik traktował
   go jak kwas salicylowy. Teraz to osobny składnik.
 - **Alternatywy:** import przez formularz „dodaj produkt” w aplikacji (43 razy ręcznie, produkt
   prywatny użytkownika), osobna tabela zdjęć (na razie wystarczą dwa zdjęcia na produkt).
+
+### D-84. Zdjęcia z Open Beauty Facts
+
+- **Decyzja:** produkt bez własnego zdjęcia dostaje wybrane zdjęcie frontu z Open Beauty Facts, jeśli
+  OBF ma je dla tego samego kodu EAN. Nigdy nie dopasowujemy po nazwie. Przy produkcie zapisujemy
+  źródło, licencję (CC BY-SA), stronę produktu w OBF i oryginalny adres zdjęcia (`photo_source`,
+  `photo_license`, `photo_source_url`, `image_url`). Pod zdjęciem jest „Zdjęcie: Open Beauty Facts,
+  CC BY-SA” z linkiem do tej strony, a opis licencji — w Profil → O aplikacji.
+- **Kolejność:** własne zdjęcie → OBF → placeholder.
+- **Pobieranie:** `pnpm catalog:fetch-obf-photos` pyta API o 100 kodów naraz, po jednym zapytaniu co
+  7 s (limit OBF to 10 wyszukiwań na minutę), z nazwą aplikacji i adresem repozytorium w User-Agent.
+  Adresy są w `data/obf-photos.json`, więc na innej bazie wystarczy `pnpm catalog:attach-images`.
+- **Pliki tylko dla naszego katalogu** (`<EAN>-obf.jpg`, 400 px). Tysiące produktów zaimportowanych z
+  OBF pokazują zdjęcie prosto z serwera OBF: kopie zajęłyby setki MB w repozytorium, a OBF prosi, by
+  nie pobierać obrazów masowo. Gdy zdjęcie się nie wczyta, widać placeholder.
+- **Ograniczenie:** zdjęcia robią użytkownicy OBF, więc mogą pokazywać starsze opakowanie albo inny
+  odcień niż nasz.
+- **Alternatywy:** zdjęcia ze sklepów i od producentów (brak zgody), kopiowanie wszystkich zdjęć na
+  własny serwer (koszt miejsca, bez korzyści na tym etapie).

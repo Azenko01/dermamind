@@ -96,5 +96,19 @@
       "ingredients": 22950,
       "aliases": 29467
     }
+  },
+  {
+    "step": "BHA = butylated hydroxyanisole",
+    "at": "2026-12-17T16:11:57.185Z",
+    "products": 12840,
+    "tokens": 223417,
+    "known": 202221,
+    "fuzzy": 2677,
+    "fullyKnown": 6489,
+    "fullyKnownExact": 5831,
+    "dictionary": {
+      "ingredients": 22951,
+      "aliases": 29468
+    }
   }
 ]

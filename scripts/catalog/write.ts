@@ -1,3 +1,4 @@
+import { NO_PHOTO, obfPhotoData } from '../../apps/api/src/catalog/product-writer';
 import type { PrismaClient } from '../../apps/api/src/generated/prisma/client';
 import type { Catalog } from './build';
 import { conflictPairs } from './conflicts';
@@ -143,8 +144,9 @@ export async function writeCatalog(prisma: PrismaClient, catalog: Catalog): Prom
           inciRaw: p.inciRaw,
           inciComplete: p.inciComplete,
           barcode: p.barcode,
-          // OBF photo from barcodes.json; our own photos live in own_image and win anyway
-          imageUrl: p.imageUrl,
+          // OBF photo from barcodes.json; our own photos live in own_image and win anyway.
+          // Photos found by catalog:fetch-obf-photos are put back by catalog:attach-images.
+          ...(p.imageUrl && p.barcode ? obfPhotoData(p.barcode, p.imageUrl) : NO_PHOTO),
           shopUrl: p.shopUrl,
         };
         const row = await tx.product.upsert({

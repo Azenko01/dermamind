@@ -24,6 +24,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { FlagGrid } from '@/components/features/FlagGrid';
 import { IngredientList } from '@/components/features/IngredientList';
 import { MatchCard } from '@/components/features/MatchCard';
+import { PhotoCredit } from '@/components/features/PhotoCredit';
 import { ProductImage } from '@/components/features/ProductCard';
 import { PrimaryButton, SecondaryButton } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -114,12 +115,12 @@ export function ProductScreen() {
           ]}
         >
           <ProductImage item={p} size={120} />
-          {p.imageCredit ? (
-            <Text variant="caption" color="textSecondary" style={styles.imageCredit}>
-              Zdjęcie: {p.imageCredit}
-            </Text>
-          ) : null}
         </View>
+        {p.imageCredit ? (
+          <View style={{ paddingTop: spacing.sm, paddingHorizontal: spacing.screen }}>
+            <PhotoCredit credit={p.imageCredit} />
+          </View>
+        ) : null}
 
         <View style={{ padding: spacing.screen, gap: spacing.xxl }}>
           <View style={{ alignItems: 'center', gap: spacing.sm }}>
@@ -476,8 +477,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   image: { height: 300, alignItems: 'center', justifyContent: 'center' },
-  // CC BY-SA credit, bottom-right over the grey photo area
-  imageCredit: { position: 'absolute', right: 12, bottom: 8 },
   labelPhoto: { width: '100%', height: 420 },
   noMatch: { borderRadius: 24, gap: 4 },
   note: { borderRadius: 20 },

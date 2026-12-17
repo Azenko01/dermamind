@@ -20,7 +20,7 @@ import type { Response } from 'express';
 import type { AppEnv } from '../config';
 
 /** File names `pnpm catalog:attach-images` stores: letters, digits, "-", "_" and an image type. */
-export const PRODUCT_IMAGE_FILE = /^[A-Za-z0-9_-]{1,64}\.(jpe?g|png|webp)$/;
+export const PRODUCT_IMAGE_FILE = /^[A-Za-z0-9_-]{1,120}\.(jpe?g|png|webp)$/;
 
 const TYPES: Record<string, string> = {
   jpg: 'image/jpeg',
@@ -30,7 +30,7 @@ const TYPES: Record<string, string> = {
 };
 
 /**
- * The team's own product photos (data/images/). Public like the catalogue; only the strict file
+ * Product photos in data/images/: the team's own and copies of Open Beauty Facts ones. Public like the catalogue; only the strict file
  * name pattern above is served, never a path.
  */
 @ApiTags('catalog')

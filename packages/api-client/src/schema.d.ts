@@ -752,6 +752,14 @@ export interface components {
             cons: components["schemas"]["MatchConDto"][];
             excludedBy: components["schemas"]["MatchExclusionDto"][];
         };
+        PhotoCreditDto: {
+            /** @example Open Beauty Facts */
+            source: string;
+            /** @example CC BY-SA */
+            license: string;
+            /** @description The product's page at the source */
+            url: string;
+        };
         ProductFlagsDto: {
             alcohol_free: boolean | null;
             fragrance_free: boolean | null;
@@ -817,8 +825,8 @@ export interface components {
              * @enum {string}
              */
             source: "curated" | "obf" | "user";
-            /** @description Who took the photo, shown under it as "Zdjęcie: …" (Open Beauty Facts, CC BY-SA) */
-            imageCredit: string | null;
+            /** @description Credit line under an imported photo; null for our own photo or no photo */
+            imageCredit: components["schemas"]["PhotoCreditDto"] | null;
             /** @description Our own photo of the ingredient list on the package ("Zdjęcie składu") */
             labelImageUrl: string | null;
             /** @description Curated products: shop page for the "Kup w Hebe" button (price and stock live there) */

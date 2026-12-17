@@ -109,6 +109,17 @@ export class MatchSummaryDto {
   lowConfidence!: boolean;
 }
 
+export class PhotoCreditDto {
+  @ApiProperty({ example: 'Open Beauty Facts' })
+  source!: string;
+
+  @ApiProperty({ example: 'CC BY-SA' })
+  license!: string;
+
+  @ApiProperty({ description: "The product's page at the source" })
+  url!: string;
+}
+
 export class ProductListItemDto {
   @ApiProperty()
   id!: number;
@@ -310,11 +321,11 @@ export class ProductDetailDto extends ProductListItemDto {
   source!: ProductSourceKind;
 
   @ApiProperty({
-    type: String,
+    type: PhotoCreditDto,
     nullable: true,
-    description: 'Who took the photo, shown under it as "Zdjęcie: …" (Open Beauty Facts, CC BY-SA)',
+    description: 'Credit line under an imported photo; null for our own photo or no photo',
   })
-  imageCredit!: string | null;
+  imageCredit!: PhotoCreditDto | null;
 
   @ApiProperty({
     type: String,

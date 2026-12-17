@@ -199,7 +199,12 @@ export class RoutinesService {
       where: {
         isPublished: true,
         category: { in: categories as never[] },
-        OR: [{ source: 'curated' }, { source: 'obf', inciComplete: true }],
+        OR: [
+          { source: 'curated', inciComplete: true },
+          // only key ingredients known is fine, no list at all is not: nothing to recommend it on
+          { source: 'curated', ingredients: { some: {} } },
+          { source: 'obf', inciComplete: true },
+        ],
       },
       include: scorableProductInclude,
     });

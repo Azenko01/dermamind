@@ -81,14 +81,37 @@ describe('Polish names and own product photos (e2e)', () => {
     await http().get('/v1/product-images/x.gif').expect(400);
     await http().get('/v1/product-images/..%2F.env').expect(400);
 
-    await prisma.product.update({ where: { id: product.id }, data: { ownImage: null } });
+    await prisma.product.update({
+      where: { id: product.id },
+      data: {
+        ownImage: null,
+        photoSource: 'Open Beauty Facts',
+        photoLicense: 'CC BY-SA',
+        photoSourceUrl: 'https://world.openbeautyfacts.org/product/5901234123457',
+      },
+    });
     const imported = await http().get(`/v1/products/${product.id}`).expect(200);
     expect(imported.body.imageUrl).toBe('https://images.openbeautyfacts.org/x.jpg');
-    expect(imported.body.imageCredit).toBe('Open Beauty Facts'); // CC BY-SA
+    const credit = {
+      source: 'Open Beauty Facts',
+      license: 'CC BY-SA',
+      url: 'https://world.openbeautyfacts.org/product/5901234123457',
+    };
+    expect(imported.body.imageCredit).toEqual(credit);
+    // a local copy of the imported photo is served by us, with the same credit
+    await prisma.product.update({
+      where: { id: product.id },
+      data: { obfImage: '5901234123457-obf.jpg' },
+    });
+    const copy = await http().get(`/v1/products/${product.id}`).expect(200);
+    expect(copy.body.imageUrl).toBe('/v1/product-images/5901234123457-obf.jpg');
+    expect(copy.body.imageCredit).toEqual(credit);
     expect(imported.body.shopUrl).toBeNull();
     const plain = await prisma.product.create({ data: { name: 'Tonik', category: 'toner' } });
     const none = await http().get(`/v1/products/${plain.id}`).expect(200);
     expect(none.body.labelImageUrl).toBeNull();
+    expect(none.body.imageUrl).toBeNull();
+    expect(none.body.imageCredit).toBeNull();
   });
 
   it('ingredient rows and the ingredient card carry the Polish name', async () => {

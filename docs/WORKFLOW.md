@@ -38,7 +38,8 @@ pnpm catalog:import-cosing         # додатки II–VI + data/raw/cosing/*.
 pnpm catalog:apply-alias-review    # рішення з data/alias-review.json
 pnpm catalog:relink --step "опис"  # заново зв'язати продукти + замір у звіті
 pnpm catalog:unknown-tokens        # оновити список на перевірку data/unknown-tokens.md
-pnpm catalog:attach-images         # власні фото з data/images/ (EAN.jpg або id-42.jpg)
+pnpm catalog:attach-images         # власні фото з data/images/ (назви файлів: data/images/PHOTO-SLOTS.md) і фото OBF
+pnpm catalog:fetch-obf-photos     # знайти фото на Open Beauty Facts за EAN (потім attach-images)
 ```
 
 ## Якщо щось не працює
@@ -70,7 +71,8 @@ pnpm catalog:attach-images         # власні фото з data/images/ (EAN.
 - [x] Світла тема + Профіль → Wygląd (Systemowy / Jasny / Ciemny) — 19.11.2026, злито в `main` (перевірити на телефоні)
 - [x] Профіль шкіри (повторний квіз, редагування відповідей), Ustawienia, перенесення профілю гостя при вході, без заглушок «wkrótce» — 19.11.2026, злито в `main`
 - [x] Після тесту на телефоні: польські назви складників, згруповані причини на картці продукту, нейтральні чіпи проблем, власні фото продуктів (`data/images/` + `pnpm catalog:attach-images`) — 19.11.2026, злито в `main`
-- [x] 43 продукти від команди з фото упаковок (`data/team-products.json`), «Zdjęcie składu» на картці продукту — 17.12.2026, злито в `main`; самі фото поки лише локально (з'ясувати походження, D-83)
+- [x] 43 продукти від команди з фото упаковок (`data/team-products.json`), «Zdjęcie składu» на картці продукту — 17.12.2026, злито в `main`; фото команди не використовуємо, поки не з'ясуємо походження (D-83)
+- [x] Фото з Open Beauty Facts з підписом і посиланням, заглушки для решти, список потрібних фото `data/images/PHOTO-SLOTS.md` (D-84) — 17.12.2026
 - [ ] Спринт 6 — доопрацювання і дані (фото: команда фотографує продукти → `data/images/`) (наступне: переглянути `data/unknown-tokens.md`, решта назв зі статусом «do decyzji»)
 - [ ] Спринт 7 — тести і бета
 - [ ] Спринт 8 — публікація

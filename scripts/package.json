@@ -15,6 +15,7 @@
     "catalog:unknown-tokens": "tsx --conditions=source review-unknown-tokens.ts",
     "catalog:apply-alias-review": "tsx --conditions=source apply-alias-review.ts",
     "catalog:attach-images": "tsx --conditions=source attach-images.ts",
+    "catalog:fetch-obf-photos": "tsx --conditions=source fetch-obf-photos.ts",
     "catalog:match-obf": "tsx --conditions=source match-curated-obf.ts"
   },
   "dependencies": {
