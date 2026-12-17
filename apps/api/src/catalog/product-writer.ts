@@ -148,6 +148,27 @@ export async function writeIngredients(db: Db, productId: number, linked: Linked
   }
 }
 
+export const OBF_PHOTO_SOURCE = 'Open Beauty Facts';
+export const OBF_PHOTO_LICENSE = 'CC BY-SA';
+export const OBF_PRODUCT_PAGE = 'https://world.openbeautyfacts.org/product/';
+
+/** Imported photo + the credit its licence asks for (DECISIONS D-84). */
+export function obfPhotoData(ean: string, imageUrl: string) {
+  return {
+    imageUrl,
+    photoSource: OBF_PHOTO_SOURCE,
+    photoLicense: OBF_PHOTO_LICENSE,
+    photoSourceUrl: `${OBF_PRODUCT_PAGE}${ean}`,
+  };
+}
+
+export const NO_PHOTO = {
+  imageUrl: null,
+  photoSource: null,
+  photoLicense: null,
+  photoSourceUrl: null,
+} as const;
+
 /** Product columns for an Open Beauty Facts record (source = obf). */
 export function obfProductData(p: ObfProduct, brand: number | null, linked: LinkedInci) {
   return {
@@ -155,7 +176,8 @@ export function obfProductData(p: ObfProduct, brand: number | null, linked: Link
     brandId: brand,
     category: p.category,
     barcode: p.ean,
-    imageUrl: p.imageUrl,
+    // the dump rarely has the photo address: keep the one `pnpm catalog:fetch-obf-photos` found
+    ...(p.imageUrl ? obfPhotoData(p.ean, p.imageUrl) : {}),
     source: 'obf' as const,
     sourceUrl: p.sourceUrl,
     inciRaw: p.inciRaw,

@@ -218,6 +218,21 @@ describe('routines, shelves, today (e2e)', () => {
       expect(JSON.stringify(res.body)).not.toContain('undefined');
     });
 
+    it('a product without an ingredient list is listed without a score and never recommended', async () => {
+      // first by name, so it would win a tie on the neutral score
+      const blank = await prisma.product.create({ data: { name: 'AAA serum', category: 'serum' } });
+      const list = await http().get('/v1/products?q=AAA').set(auth(user.accessToken)).expect(200);
+      expect(list.body.items).toMatchObject([{ id: blank.id, match: null }]);
+      const res = await request(noAiApp.getHttpServer())
+        .post('/v1/me/routines/generate')
+        .set(auth(user.accessToken))
+        .send({})
+        .expect(200);
+      const picked = [...steps(res.body, 'am'), ...steps(res.body, 'pm')].map(([, id]) => id);
+      expect(picked).not.toContain(blank.id);
+      await prisma.product.delete({ where: { id: blank.id } });
+    });
+
     it('uses a valid AI pick and its explanation', async () => {
       const summary =
         'Rano oczyszczanie, tonik, serum, krem i filtr. Wieczorem bez filtra; tonik z kwasem i retinol trzymamy osobno.';

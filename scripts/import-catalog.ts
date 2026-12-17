@@ -17,8 +17,7 @@ import { buildCatalog, type BarcodeEntry, type FullInciEntry } from './catalog/b
 import { readSashaDb } from './catalog/sasha';
 import { parseShopUrls } from './catalog/shop-urls';
 import { renderMissing, renderReport } from './catalog/report';
-import { writeTeamProducts, type TeamProduct } from './catalog/team';
-import { saveTeamReport } from './catalog/team-photos';
+import { readTeamFile, saveTeamReport, writeTeamProducts } from './catalog/team';
 import { writeCatalog } from './catalog/write';
 
 const root = resolve(__dirname, '..');
@@ -53,14 +52,11 @@ async function main(): Promise<void> {
     const counts = await writeCatalog(prisma, catalog);
     writeFileSync(data('import-report.md'), renderReport(catalog, counts));
     writeFileSync(data('inci_missing.md'), renderMissing(catalog));
-    const team = await writeTeamProducts(
-      prisma,
-      JSON.parse(readFileSync(data('team-products.json'), 'utf8')) as TeamProduct[],
-    );
+    const team = readTeamFile(root);
+    const teamCounts = await writeTeamProducts(prisma, team);
     await saveTeamReport(prisma, root, team);
     console.log(
-      `Team products: ${team.filter((t) => t.productId !== null).length} imported, ` +
-        `${team.filter((t) => t.duplicateOf).length} duplicates skipped. ` +
+      `Team products: ${teamCounts.imported} imported, ${teamCounts.duplicates} duplicates skipped. ` +
         `Report: data/team-products-report.md`,
     );
     console.log(

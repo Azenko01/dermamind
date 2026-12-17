@@ -40,8 +40,12 @@ describe('team products', () => {
     const file = resolve(__dirname, '../../data/team-products.json');
     const products = JSON.parse(readFileSync(file, 'utf8')) as TeamProduct[];
     expect(teamProblems(products)).toEqual([]);
-    for (const p of products)
-      expect(splitInci(p.inciNames ?? p.inci ?? '').length).toBeGreaterThan(5);
+    for (const p of products.filter((x) => x.inci))
+      expect(splitInci(p.inciNames ?? p.inci!).length).toBeGreaterThan(5);
+    // no list = a flagged gap, never a guess
+    const missing = products.filter((x) => !x.inci);
+    expect(missing.map((p) => p.id)).toEqual(['dro6-1']);
+    expect(missing[0]!.notes.join()).toContain('POTRZEBNE ZDJĘCIE SKŁADU');
   });
 
   it('BHA on a label is the antioxidant, not salicylic acid', () => {
@@ -50,23 +54,24 @@ describe('team products', () => {
     expect(DICTIONARY.filter((d) => d.aliases?.includes('BHA'))).toEqual([]);
   });
 
-  it('report shows photo, INCI % and EAN, and lists duplicates', () => {
-    const base = { known: 1, fuzzy: 0, unknown: ['MYSTERY'] };
-    const md = renderTeamReport(
-      [
-        { ...base, product: product(), productId: 7, duplicateOf: null },
-        {
-          ...base,
-          product: product({ id: 'x2' }),
-          productId: null,
-          duplicateOf: 'Marka Krem (id 1)',
-        },
-      ],
-      new Map([[7, { front: true, label: false }]]),
-    );
+  it('report shows the photo status, INCI % and EAN, and lists duplicates', () => {
+    const base = {
+      known: 1,
+      unknown: ['MYSTERY'],
+      duplicateOf: null,
+      photo: 'placeholder' as const,
+      photoPage: null,
+    };
+    const page = 'https://world.openbeautyfacts.org/product/5901234123457';
+    const md = renderTeamReport([
+      { ...base, product: product(), photo: 'obf', photoPage: page },
+      { ...base, product: product({ id: 'x2' }), duplicateOf: 'Marka Krem' },
+      { ...base, product: product({ id: 'x3', ean: null, inci: null }), known: 0, unknown: [] },
+    ]);
     expect(md).toContain(
-      '| x1 | Marka | Krem | 50 ml | krem | ✓ | ✗ | ✓ 50.0% | ✓ 5901234123457 |',
+      `| x1 | Marka | Krem | 50 ml | krem | [OBF](${page}) | ✓ 50.0% | ✓ 5901234123457 |`,
     );
-    expect(md).toContain('- x2: Marka Krem = Marka Krem (id 1)');
+    expect(md).toContain('- x2: Marka Krem = Marka Krem');
+    expect(md).toContain('| placeholder | ✗ potrzebne zdjęcie składu | ✗ |');
   });
 });

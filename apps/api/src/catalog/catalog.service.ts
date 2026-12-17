@@ -28,6 +28,7 @@ import type {
   ProductDetailDto,
   ProductIngredientDto,
   ProductListDto,
+  PhotoCreditDto,
   ProductListItemDto,
   ProductsQueryDto,
 } from './dto/products.dto';
@@ -91,7 +92,7 @@ export class CatalogService {
 
     const rows = products.map((p) => ({
       product: p,
-      match: profile ? this.scoring.score(profile, p) : null,
+      match: profile && hasIngredients(p) ? this.scoring.score(profile, p) : null,
     }));
     const sort = query.sort ?? (profile ? 'score' : 'name');
     const byName = (a: (typeof rows)[number], b: (typeof rows)[number]) =>
@@ -208,7 +209,13 @@ export class CatalogService {
     const obfRow = dto.ean
       ? await this.prisma.product.findFirst({
           where: { barcode: dto.ean, source: 'obf' },
-          select: { imageUrl: true, category: true },
+          select: {
+            imageUrl: true,
+            photoSource: true,
+            photoLicense: true,
+            photoSourceUrl: true,
+            category: true,
+          },
         })
       : null;
     const fuzzy = await this.inciIndex.fuzzy();
@@ -220,6 +227,9 @@ export class CatalogService {
         category: dto.category ?? obfRow?.category ?? 'other',
         // the photo can only come from the Open Beauty Facts record of the same code
         imageUrl: obfRow?.imageUrl ?? null,
+        photoSource: obfRow?.photoSource ?? null,
+        photoLicense: obfRow?.photoLicense ?? null,
+        photoSourceUrl: obfRow?.photoSourceUrl ?? null,
         source: 'user' as const,
         createdById: userId,
         userBarcode: dto.ean ?? null,
@@ -250,10 +260,9 @@ export class CatalogService {
     profile: Awaited<ReturnType<ScoringService['profileFor']>>,
     userId: string | undefined,
   ): Promise<ProductDetailDto> {
-    const hasList = product.ingredients.length + product.inciUnknown.length > 0;
     return toDetail(
       product,
-      profile && hasList ? this.scoring.score(profile, product) : null,
+      profile && hasIngredients(product) ? this.scoring.score(profile, product) : null,
       await this.myShelves(userId, product.id),
     );
   }
@@ -401,12 +410,12 @@ function toDetail(
     sourceUrl: product.sourceUrl,
     source: product.source,
     imageCredit: productImageCredit(product),
-    labelImageUrl: ownImageUrl(product.ownLabelImage),
+    labelImageUrl: localImageUrl(product.ownLabelImage),
     // only our catalogue links to a shop; OBF/user rows never carry one
     shopUrl: product.source === 'curated' ? product.shopUrl : null,
     barcode: product.barcode ?? product.userBarcode,
     isPolishMarket: product.isPolishMarket,
-    hasIngredientList: product.ingredients.length + product.inciUnknown.length > 0,
+    hasIngredientList: hasIngredients(product),
     unknownIngredients: product.inciUnknown,
     needsReview: product.needsReview,
     myShelves,
@@ -426,21 +435,36 @@ export function summary(m: MatchResult): MatchSummaryDto {
   return { score: m.score, status: m.status, label: m.label, lowConfidence: m.lowConfidence };
 }
 
-/** Our own photo wins over an imported one; relative URL — the app adds the API address. */
-export function productImageUrl(p: { ownImage: string | null; imageUrl: string | null }) {
-  return ownImageUrl(p.ownImage) ?? p.imageUrl;
+/**
+ * Our own photo wins over an imported one, the local copy of an imported photo over its address.
+ * Relative URL — the app adds the API address.
+ */
+export function productImageUrl(
+  p: Pick<ScorableProduct, 'ownImage' | 'obfImage' | 'imageUrl'>,
+): string | null {
+  return localImageUrl(p.ownImage) ?? localImageUrl(p.obfImage) ?? p.imageUrl;
 }
 
-function ownImageUrl(file: string | null): string | null {
+function localImageUrl(file: string | null): string | null {
   return file ? `/v1/product-images/${encodeURIComponent(file)}` : null;
 }
 
 /** Imported photos need a credit line (Open Beauty Facts: CC BY-SA); our own photos don't. */
-export function productImageCredit(p: { ownImage: string | null; imageUrl: string | null }) {
-  if (p.ownImage || !p.imageUrl) return null;
-  return /^https:\/\/([a-z0-9-]+\.)*openbeautyfacts\.org\//.test(p.imageUrl)
-    ? 'Open Beauty Facts'
+export function productImageCredit(
+  p: Pick<
+    ScorableProduct,
+    'ownImage' | 'obfImage' | 'imageUrl' | 'photoSource' | 'photoLicense' | 'photoSourceUrl'
+  >,
+): PhotoCreditDto | null {
+  if (p.ownImage || !(p.obfImage || p.imageUrl)) return null;
+  return p.photoSource && p.photoLicense && p.photoSourceUrl
+    ? { source: p.photoSource, license: p.photoLicense, url: p.photoSourceUrl }
     : null;
+}
+
+/** false = we don't know the ingredients at all, so there is nothing to score. */
+function hasIngredients(p: ScorableProduct): boolean {
+  return p.ingredients.length + p.inciUnknown.length > 0;
 }
 
 export function toListItem(p: ScorableProduct, match: MatchResult | null): ProductListItemDto {
@@ -452,6 +476,6 @@ export function toListItem(p: ScorableProduct, match: MatchResult | null): Produ
     pricePln: p.pricePln?.toNumber() ?? null,
     imageUrl: productImageUrl(p),
     inciComplete: p.inciComplete,
-    match: match ? summary(match) : null,
+    match: match && hasIngredients(p) ? summary(match) : null,
   };
 }

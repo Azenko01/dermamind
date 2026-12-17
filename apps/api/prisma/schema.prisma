@@ -156,7 +156,14 @@ model Product {
   category     ProductCategory
   /// EAN-13 / EAN-8
   barcode      String?                  @unique
+  /// imported photo: the original URL on the Open Beauty Facts image server
   imageUrl     String?                  @map("image_url")
+  /// its credit, shown under the photo: "Open Beauty Facts", "CC BY-SA", the product's OBF page
+  photoSource    String?                @map("photo_source")
+  photoLicense   String?                @map("photo_license")
+  photoSourceUrl String?                @map("photo_source_url")
+  /// local copy of image_url in data/images/ (`<EAN>-obf.jpg`), only for our own catalogue
+  obfImage     String?                  @map("obf_image")
   volumeMl     Decimal?                 @map("volume_ml")
   pricePln     Decimal?                 @map("price_pln") @db.Decimal(8, 2)
   /// curated = our hand-checked catalogue, obf = Open Beauty Facts (ODbL), user = added from the scanner

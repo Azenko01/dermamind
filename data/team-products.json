@@ -64,9 +64,20 @@
     "size": "100 ml",
     "ean": "5900116097916",
     "inci": "Aqua, VP/VA Copolymer, Pentylene Glycol, Betaine, Hyaluronic Acid, 3-O-Ethyl Ascorbic Acid, Aloe Vera Leaf Extract, Allantoin, Glycerin, Panthenol, Sodium Hydroxide, Phenoxyethanol, Polysorbate 20, Ethylhexylglycerin, Parfum, Dimethyl Phenethyl Acetate, Terpineol.",
-    "frontPhoto": false,
     "notes": [
-      "POMYLONA PARA ZDJĘĆ: dro6-1 (przód) to Geek & Gorgeous „A-Game 5” 0.05% Retinal Serum 30 ml, a dro6 (tył) to AA Aloes Pink Make-up Spray 2w1. Dodany jest tylko produkt z tyłu, bez zdjęcia frontu; serum Geek & Gorgeous nie ma składu ani EAN, więc nie zostało dodane"
+      "pomylona para zdjęć: dro6 (tył) to ten produkt, a dro6-1 (przód) to Geek & Gorgeous A-Game 5 — osobna pozycja dro6-1"
+    ]
+  },
+  {
+    "id": "dro6-1",
+    "brand": "Geek & Gorgeous",
+    "name": "A-Game 5 serum z retinalem 0,05%",
+    "category": "serum",
+    "size": "30 ml",
+    "ean": null,
+    "inci": null,
+    "notes": [
+      "POTRZEBNE ZDJĘCIE SKŁADU: znamy tylko przód opakowania (zdjęcie dro6-1), skład i EAN celowo puste"
     ]
   },
   {
@@ -281,7 +292,9 @@
     "size": "30 ml",
     "ean": "3600531324483",
     "inci": "AQUA / WATER, CYCLOHEXASILOXANE, NYLON-12, ISODODECANE, ALCOHOL DENAT., PEG-10 DIMETHICONE, CETYL PEG/PPG-10/1 DIMETHICONE, PEG-20, POLYGLYCERYL-4 ISOSTEARATE, DISTEARDIMONIUM HECTORITE, PHENOXYETHANOL, MAGNESIUM SULFATE, DISODIUM STEAROYL GLUTAMATE, HDI/TRIMETHYLOL HEXYLLACTONE CROSSPOLYMER, METHYLPARABEN, SILICA SILYLATE, TOCOPHEROL, SILICA, ALUMINUM HYDROXIDE, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, [+/- MAY CONTAIN: CI 77007 / ULTRAMARINES, CI 77491, CI 77492, CI 77499 / IRON OXIDES, CI 77891 / TITANIUM DIOXIDE].",
-    "notes": []
+    "notes": [
+      "zdjęcie OBF dla tego EAN pokazuje odcień 105 Natural Ivory, a u nas jest 104 — sprawdzić na opakowaniu odcień i kod"
+    ]
   },
   {
     "id": "dro25",

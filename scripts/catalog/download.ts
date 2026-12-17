@@ -4,7 +4,8 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 
-export const USER_AGENT = 'DermaMind/1.0 (diploma project)';
+/** App name + contact, as Open Beauty Facts asks automated clients. */
+export const USER_AGENT = 'DermaMind/1.0 (diploma project; https://github.com/Azenko01/dermamind)';
 
 /** Downloads `url` to `path` unless it is there already (or `refresh`); atomic via a .part file. */
 export async function download(url: string, path: string, refresh = false): Promise<boolean> {

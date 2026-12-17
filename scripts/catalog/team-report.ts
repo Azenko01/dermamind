@@ -1,8 +1,6 @@
 import { pct } from './recognition';
+import { cell, PHOTO_STATUS_PL } from './photo-status';
 import type { TeamResult } from './team';
-
-/** Which photos of a product are attached (products.own_image / own_label_image). */
-export type TeamPhotos = ReadonlyMap<number, { front: boolean; label: boolean }>;
 
 const CATEGORY_PL: Record<string, string> = {
   cleanser: 'oczyszczanie',
@@ -15,31 +13,29 @@ const CATEGORY_PL: Record<string, string> = {
   other: 'inne',
 };
 
-const cell = (s: string) => s.replace(/\|/g, '\\|');
-
-export function renderTeamReport(results: readonly TeamResult[], photos: TeamPhotos): string {
-  const added = results.filter((r) => r.productId !== null);
+export function renderTeamReport(results: readonly TeamResult[]): string {
+  const added = results.filter((r) => !r.duplicateOf);
   const duplicates = results.filter((r) => r.duplicateOf);
-  const has = (r: TeamResult, side: 'front' | 'label') =>
-    photos.get(r.productId ?? -1)?.[side] ?? false;
   const count = (f: (r: TeamResult) => boolean) => added.filter(f).length;
   const known = added.reduce((n, r) => n + r.known, 0);
   const all = added.reduce((n, r) => n + r.known + r.unknown.length, 0);
   return [
     '# Produkty przepisane z opakowań przez zespół',
     '',
-    'Generowane przez `pnpm import:catalog` z `data/team-products.json`.',
+    'Generowane przez `pnpm import:catalog` i `pnpm catalog:attach-images` z `data/team-products.json`.',
     'INCI % = ile nazw ze składu mamy w słowniku (z tolerancją literówek); nierozpoznanych nie zgadujemy.',
-    'Blok „może zawierać” (+/-) nie jest liczony. Zdjęcie = plik podłączony w bazie, w której powstał raport.',
-    'Po `pnpm catalog:attach-images` uruchom import ponownie, żeby odświeżyć kolumny ze zdjęciami.',
+    'Blok „może zawierać” (+/-) nie jest liczony.',
+    'Zdjęcia dro* od zespołu nie są używane, dopóki nie potwierdzimy ich pochodzenia (D-83):',
+    'produkt ma zdjęcie z Open Beauty Facts (OBF, CC BY-SA) albo placeholder.',
     '',
     '## Liczby',
     '',
     '| Co | Ile |',
     '| --- | ---: |',
     `| Dodane produkty | ${added.length} |`,
-    `| — ze zdjęciem frontu | ${count((r) => has(r, 'front'))} |`,
-    `| — ze zdjęciem składu | ${count((r) => has(r, 'label'))} |`,
+    `| — ze zdjęciem własnym | ${count((r) => r.photo === 'own')} |`,
+    `| — ze zdjęciem z OBF | ${count((r) => r.photo === 'obf')} |`,
+    `| — z placeholderem | ${count((r) => r.photo === 'placeholder')} |`,
     `| — ze składem INCI | ${count((r) => !!r.product.inci)} |`,
     `| — ze składem rozpoznanym w 100% | ${count((r) => r.known > 0 && !r.unknown.length)} |`,
     `| — z kodem EAN | ${count((r) => !!r.product.ean)} |`,
@@ -48,16 +44,21 @@ export function renderTeamReport(results: readonly TeamResult[], photos: TeamPho
     '',
     '## Produkty',
     '',
-    '| # | Marka | Nazwa | Pojemność | Kategoria | Zdjęcie | Skład (zdjęcie) | INCI | EAN |',
-    '| --- | --- | --- | --- | --- | :---: | :---: | --- | --- |',
+    '| # | Marka | Nazwa | Pojemność | Kategoria | Zdjęcie | INCI | EAN |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
     ...added.map((r) => {
       const p = r.product;
-      const inci = p.inci ? `✓ ${pct(r.known, r.known + r.unknown.length)}` : '✗';
-      return `| ${p.id} | ${cell(p.brand)} | ${cell(p.name)} | ${p.size ?? '—'} | ${
-        CATEGORY_PL[p.category] ?? p.category
-      } | ${has(r, 'front') ? '✓' : '✗'} | ${has(r, 'label') ? '✓' : '✗'} | ${inci} | ${
-        p.ean ? `✓ ${p.ean}` : '✗'
-      } |`;
+      const photo = PHOTO_STATUS_PL[r.photo];
+      return `| ${[
+        p.id,
+        cell(p.brand),
+        cell(p.name),
+        p.size ?? '—',
+        CATEGORY_PL[p.category] ?? p.category,
+        r.photo === 'obf' && r.photoPage ? `[${photo}](${r.photoPage})` : photo,
+        p.inci ? `✓ ${pct(r.known, r.known + r.unknown.length)}` : '✗ potrzebne zdjęcie składu',
+        p.ean ? `✓ ${p.ean}` : '✗',
+      ].join(' | ')} |`;
     }),
     '',
     '## Duplikaty (pominięte)',

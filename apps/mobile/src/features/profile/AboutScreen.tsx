@@ -38,14 +38,24 @@ export function AboutScreen() {
           </Text>
           <Text variant="bodyStrong">Dane: Open Beauty Facts (ODbL)</Text>
           <Text color="textSecondary">
-            Kody kreskowe, nazwy, zdjęcia i składy części produktów pochodzą z Open Beauty Facts —
-            otwartej bazy tworzonej przez społeczność. Baza jest udostępniona na licencji Open
-            Database License (ODbL) 1.0.
+            Kody kreskowe, nazwy i składy części produktów pochodzą z Open Beauty Facts — otwartej
+            bazy tworzonej przez społeczność. Baza jest udostępniona na licencji Open Database
+            License (ODbL) 1.0.
           </Text>
           <ExternalLink label="openbeautyfacts.org" url="https://world.openbeautyfacts.org" />
           <ExternalLink
             label="Licencja ODbL 1.0"
             url="https://opendatacommons.org/licenses/odbl/1-0/"
+          />
+          <Text variant="bodyStrong">Zdjęcia: Open Beauty Facts (CC BY-SA)</Text>
+          <Text color="textSecondary">
+            Część zdjęć produktów zrobili użytkownicy Open Beauty Facts. Są udostępnione na licencji
+            Creative Commons Uznanie autorstwa — Na tych samych warunkach (CC BY-SA). Pod takim
+            zdjęciem jest podpis z linkiem do strony produktu w Open Beauty Facts.
+          </Text>
+          <ExternalLink
+            label="Licencja CC BY-SA 3.0"
+            url="https://creativecommons.org/licenses/by-sa/3.0/deed.pl"
           />
           <Text variant="bodyStrong">Składniki: CosIng — European Commission</Text>
           <Text color="textSecondary">
